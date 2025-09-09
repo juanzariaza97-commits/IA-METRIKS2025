@@ -1,0 +1,64 @@
+Manual de Usuario: IA-METRIKS
+Versión 1.0 | Actualizado: 07 de septiembre de 2025
+
+1. Bienvenido a IA-METRIKS
+1.1. ¿Qué es IA-METRIKS?
+Piensa en IA-METRIKS como tu socio estratégico en investigación. Es una plataforma integral diseñada para guiarte en todo el viaje científico y tecnológico, desde el chispazo de una idea hasta la creación de un proyecto sólido y financiable.
+Para lograrlo, combinamos tres elementos clave: un potente buscador que rastrea bases de datos científicas a nivel global, herramientas de análisis bibliométrico para descubrir tendencias y un conjunto de módulos metodológicos que te llevan de la mano en cada etapa del proceso.
+1.2. ¿Para quién es esta herramienta?
+IA-METRIKS fue creado para profesionales y académicos que buscan transformar datos en decisiones estratégicas. Si eres:
+•	Investigador o Académico: Encontrarás un aliado para acelerar tus revisiones del estado del arte, identificar brechas de conocimiento y fundamentar tus propuestas con evidencia sólida.
+•	Estudiante de Posgrado: Tendrás un asistente que te guiará paso a paso en la estructura y desarrollo de tu tesis o trabajo de grado.
+•	Docente o Educador: Contarás con una herramienta poderosa para preparar material académico actualizado y dirigir los proyectos de tus estudiantes.
+•	Líder en Empresa o Consultoría: Podrás realizar vigilancia tecnológica, analizar a tu competencia y basar tus estudios de mercado en datos científicos rigurosos.
+1.3. Nuestra Filosofía: Un Flujo de Trabajo Lógico
+La plataforma está organizada en un flujo de cuatro fases consecutivas que te llevan de lo general a lo particular. Cada etapa utiliza los resultados de la anterior, asegurando que tu proyecto se construya sobre bases firmes y que cada paso sea coherente y trazable.
+2. Guía Rápida: Tu Primer Proyecto en 10 Minutos
+Sigue estos pasos para que veas cómo una idea inicial cobra vida y se convierte en un proyecto robusto en cuestión de minutos.
+Fase 1: Dale Forma a tu Idea 🧠
+1.	Define tu Problema: Ve al Árbol de Problemas. Describe la situación central que quieres abordar y anota algunas de sus causas y consecuencias.
+2.	Traza tus Metas: Abre el Árbol de Objetivos y usa la función "Autollenar". La herramienta transformará automáticamente los problemas en metas positivas.
+3.	Establece Prioridades: En Ponderación de Objetivos, importa tus metas y asígnales un peso porcentual según su importancia. La suma debe ser 100%.
+4.	Crea tu Ecuación de Búsqueda: En el módulo Ecuación de Búsqueda, importa tus objetivos para generar una consulta de búsqueda inteligente. Esta ecuación será la base de toda tu investigación.
+Fase 2: Reúne la Evidencia 📊 5. Lanza la Red: Dirígete a Tabulada. Carga tu consulta con "Usar Ecuación Avanzada" y ejecuta la búsqueda para encontrar los artículos relevantes.
+6. Selecciona tus Pilares (Paso Clave): De los resultados, elige con las casillas de verificación entre 3 y 5 artículos que consideres la columna vertebral de tu campo. Guarda tu elección con el botón 
+"Guardar Selección para Autollenado".
+Fase 3: Diseña tu Método ⚙️ 7. 
+Formaliza tu Plan: Abre Metodología y haz clic en "Autollenar". El sistema redactará un primer borrador de tu protocolo de investigación basado en tus pasos anteriores.
+Documenta tu Filtro: En PRISMA, utiliza el autollenado para registrar de forma sistemática y transparente cómo seleccionaste tus artículos finales.
+Fase 4: Analiza y Decide 🚀 9. 
+Sintetiza tu Proyecto: Ve a la Tabla de Ideación y presiona "Autollenar". Obtendrás una ficha técnica que resume toda tu propuesta de proyecto.
+10. Toma Decisiones Estratégicas: Explora herramientas como la Matriz de Vester o el Mapa Estratégico. Sus funciones de autollenado te permitirán realizar un análisis profundo para planificar tus próximos pasos.
+
+3. El Flujo de Trabajo a Fondo: Guía por Fases
+Aquí te explicamos el propósito de cada herramienta dentro de la secuencia de trabajo.
+3.1. Fase 1: Conceptualización y Estrategia 🧠
+•	Árbol de Problemas: Aquí es donde todo comienza. Esta herramienta te ayuda a mapear un problema, separando las causas (raíces) de los efectos (ramas). Es el paso clave para asegurarte de que estás resolviendo el problema correcto y no solo atacando sus síntomas.
+•	Árbol de Objetivos: Transforma el diagnóstico del árbol de problemas en un plan de acción. Las causas se convierten en los medios para lograr tus metas (objetivos específicos) y los efectos en los fines que esperas alcanzar (impactos).
+•	Ponderación de Objetivos: Te permite asignar un peso a cada objetivo para que puedas enfocar tus recursos y esfuerzos en lo que realmente importa.
+•	Ecuación de Búsqueda: Un asistente inteligente que te ayuda a construir una consulta de búsqueda profesional (query) usando palabras clave y operadores lógicos. Esta ecuación es el motor de la siguiente fase.
+3.2. Fase 2: Recopilación e Inteligencia Competitiva 📊
+•	Tendencias y Prospectiva: Ofrece una vista de pájaro para que entiendas la evolución histórica y el panorama general de tu campo de estudio.
+•	Vigilancia Tecnológica: Te permite definir tu estrategia de búsqueda, eligiendo fuentes de datos (APIs) y refinando tus palabras clave para una recolección de información precisa.
+•	Dashboard de Producción Científica: Muestra gráficos sobre la evolución de las publicaciones por año y te señala cuáles son las revistas y congresos más influyentes en el área.
+•	Tree of Science (ToS): Dibuja un mapa del conocimiento en tu campo. Te muestra los trabajos fundamentales (raíces), los desarrollos clave (tronco) y las áreas emergentes de investigación (hojas).
+•	Tabulada (Mesa de Trabajo): Este es tu centro de operaciones. Aquí, la Ecuación de Búsqueda que construiste cobra vida. Tu misión es analizar los resultados y seleccionar las joyas: los artículos que formarán la columna vertebral de tu investigación.
+3.3. Fase 3: Diseño y Ejecución Rigurosa ⚙️
+•	Metodología (Protocolo de Investigación): Formaliza el "cómo" de tu proyecto. Usando la información anterior, genera un borrador detallado de tu estrategia de búsqueda, criterios de selección y los pasos que seguirás en tu análisis.
+•	PRISMA: La ciencia exige rigor, y PRISMA es tu herramienta para garantizarlo. Documenta de manera sistemática y transparente tu proceso de selección de artículos, desde los miles encontrados hasta los pocos elegidos. El resultado es un diagrama de flujo profesional que da credibilidad y solidez a tu metodología.
+3.4. Fase 4: Análisis, Síntesis y Decisión Estratégica 🚀
+•	Tabla de Ideación: Sintetiza toda la información de tu proyecto en una ficha consolidada y fácil de entender, que incluye objetivos, método, resultados esperados e impacto.
+•	Matriz de Vester: Te ayuda a identificar las causas más críticas de tu problema (aquellas con mucha influencia pero poca dependencia) para que sepas dónde intervenir primero y generar el mayor impacto.
+•	Mapa Estratégico (Hoja de Ruta): Crea un plan de acción visual que conecta tu visión y objetivos con las tareas e iniciativas concretas que necesitas ejecutar.
+•	Aporte Estratégico: Evalúa cómo cada una de tus acciones planificadas contribuye realmente a los objetivos que definiste en la primera fase.
+•	Línea de Madurez: Diagnostica si cuentas con las capacidades (tecnología, equipo, conocimiento) para ejecutar el proyecto, identificando puntos débiles que necesitas fortalecer.
+•	Calificación Final (Dashboard de Decisión): Este es el tablero de control final. Consolida todo tu trabajo en métricas clave y una calificación global para tu proyecto, entregándote un plan de mejora basado en toda la evidencia que has generado.
+
+4. Herramientas Transversales: Tu Caja de Herramientas
+Estas herramientas son tus especialistas de consulta. No siguen una secuencia y puedes usarlas en cualquier momento del proyecto para obtener respuestas específicas.
+•	Bitácora 📘 Es tu diario de campo. Después de elegir tus artículos clave en la 
+Tabulada, usa la Bitácora para analizar en detalle cada uno, documentando sus métodos, hallazgos y conclusiones.
+•	Colaboración 🤝 Descubre quién es quién en tu campo de estudio. Esta herramienta analiza las redes de coautoría para mostrarte qué instituciones, países y autores lideran la investigación. Ideal para encontrar socios potenciales.
+•	Patentes 📜 Fundamental para la innovación y el desarrollo (I+D). Busca en bases de datos de patentes para ver qué tecnologías ya existen, identificar tendencias y asegurarte de que tu proyecto no esté reinventando la rueda.
+•	Entidades 🏛️ Identifica a los actores más importantes de tu área (instituciones, empresas, autores) y te muestra quiénes son los referentes en producción científica sobre tu tema.
+•	Journal Analysis 📚 Averigua en qué revistas científicas se está publicando sobre tu tema. Te las clasifica por su nivel de impacto (cuartil, SJR) para ayudarte a decidir dónde te conviene publicar tus propios resultados.

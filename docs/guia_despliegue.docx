@@ -1,0 +1,129 @@
+Guía de Despliegue y Puesta en Producción de IA-METRIKS (RECOMENDACIÓN)
+Versión 1.0 Fecha: 07 de septiembre de 2025
+Introducción
+Este documento describe el proceso estándar recomendado para desplegar la aplicación IA-METRIKS en un entorno de producción en línea. El objetivo es pasar del servidor de desarrollo (python app.py) a una configuración segura, eficiente y estable, capaz de atender a múltiples usuarios simultáneamente.
+La arquitectura recomendada se basa en una pila de tecnología probada y estándar en la industria:
+•	Servidor: Un Servidor Privado Virtual (VPS) con Ubuntu Server 22.04 LTS.
+•	Servidor Web: Nginx (actuando como reverse proxy y sirviendo archivos estáticos).
+•	Servidor de Aplicación WSGI: Gunicorn (para ejecutar la aplicación Flask de forma robusta).
+•	Gestor de Procesos: Systemd (para asegurar que la aplicación se ejecute de forma continua).
+•	Seguridad: Certificados SSL/TLS de Let's Encrypt para habilitar HTTPS.
+1. Arquitectura de Producción
+En producción, el flujo de una petición de un usuario es el siguiente:
+Usuario → https://www.midominio.com → Nginx → Gunicorn → Aplicación Flask (IA-METRIKS)
+•	Nginx recibe todas las peticiones de los usuarios. Si la petición es por un archivo estático (CSS, JS, imágenes), Nginx lo entrega directamente (muy rápido). Si es una petición para la aplicación (como /buscar), la reenvía a Gunicorn.
+•	Gunicorn ejecuta y gestiona múltiples procesos de la aplicación Flask, permitiendo manejar varias peticiones a la vez y garantizando la estabilidad.
+•	Systemd se asegura de que el proceso de Gunicorn se inicie automáticamente si el servidor se reinicia y lo levanta de nuevo si la aplicación falla por algún motivo.
+2. Prerrequisitos
+1.	Un VPS con Ubuntu 22.04 LTS (o superior) recién instalado. Proveedores como DigitalOcean, Vultr, Linode o AWS Lightsail son excelentes opciones.
+2.	Un nombre de dominio (ej. iametriks.com) con los registros DNS (tipo A) apuntando a la dirección IP pública de su servidor.
+3.	Acceso al servidor mediante SSH con un usuario con privilegios de sudo.
+
+3. Configuración Inicial del Servidor
+Conéctemonos a su servidor vía SSH y ejecute los siguientes comandos.
+1.	Actualizar el sistema:
+Bash
+sudo apt update
+sudo apt upgrade -y
+2.	Instalar software esencial:
+Bash
+sudo apt install python3-pip python3-venv nginx -y
+3.	Configurar el Firewall (UFW): Permitiremos el tráfico SSH, HTTP y HTTPS.
+Bash
+sudo ufw allow 'OpenSSH'
+sudo ufw allow 'Nginx Full'
+sudo ufw enable
+Responder  a la pregunta de confirmación.
+4. Despliegue de la Aplicación IA-METRIKS
+1.	Clonar el repositorio: Clonemos nuestro proyecto desde GitHub (o suba los archivos) a un directorio como /home/sudousuario/ia-metriks.
+Bash
+git clone <URL_DE_SU_REPOSITORIO> ia-metriks
+cd ia-metriks
+2.	Crear el Entorno Virtual:
+Bash
+python3 -m venv venv
+source venv/bin/activate
+3.	Instalar Dependencias: Asegúremonos de que su archivo requirements.txt está actualizado e instale las librerías, incluyendo Gunicorn.
+Bash
+pip install -r requirements.txt
+pip install gunicorn
+4.	Gestión de Secretos (Variables de Entorno): NUNCA guardemos nuestras  claves de API directamente en el código. Cree un archivo .env en la raíz del proyecto dentro del servidor.
+Bash
+nano .env
+Añada sus claves de producción:
+CORE_API_KEY="SU_CLAVE_REAL_DE_CORE"
+SCIENCE_DIRECT_API_KEY="SU_CLAVE_REAL_DE_ELSEVIER"
+PUBMED_API_KEY="SU_CLAVE_REAL_DE_PUBMED"
+Nota: Necesitaremos una librería como python-dotenv para que Flask lea este archivo. Añádala a su requirements.txt y en app.py, al inicio, añada from dotenv import load_dotenv; load_dotenv();.
+
+5. Configuración de Systemd para Gunicorn
+Crearemos un servicio para que systemd gestione Gunicorn.
+1.	Crear el archivo del servicio:
+Bash
+sudo nano /etc/systemd/system/iametriks.service
+2.	Pegar la siguiente configuración: Asegúrese de reemplazar sudousuario con su nombre de usuario real.
+Ini, TOML
+[Unit]
+Description=Gunicorn instance to serve IA-METRIKS
+After=network.target
+
+[Service]
+User=sudousuario
+Group=www-data
+WorkingDirectory=/home/sudousuario/ia-metriks
+EnvironmentFile=/home/sudousuario/ia-metriks/.env
+ExecStart=/home/sudousuario/ia-metriks/venv/bin/gunicorn --workers 3 --bind unix:iametriks.sock -m 007 app:app
+
+[Install]
+WantedBy=multi-user.target
+3.	Iniciar y habilitar el servicio:
+Bash
+sudo systemctl start iametriks
+sudo systemctl enable iametriks
+Podemos  verificar el estado con: sudo systemctl status iametriks.
+
+6. Configuración de Nginx como Reverse Proxy
+1.	Crear el archivo de configuración de Nginx:
+Bash
+sudo nano /etc/nginx/sites-available/iametriks
+2.	Pegar la siguiente configuración: Reemplace midominio.com con su nombre de dominio real.
+Nginx
+server {
+    listen 80;
+    server_name sudominio.com www.sudominio.com;
+
+    location /static {
+        alias /home/sudousuario/ia-metriks/static;
+    }
+
+    location / {
+        proxy_pass http://unix:/home/sudousuario/ia-metriks/iametriks.sock;
+        include proxy_params;
+        proxy_redirect off;
+    }
+}
+3.	Habilitar la configuración:
+Bash
+sudo ln -s /etc/nginx/sites-available/iametriks /etc/nginx/sites-enabled
+sudo nginx -t  # Para probar que no hay errores de sintaxis
+sudo systemctl restart nginx
+En este punto, la aplicación debe estar accesible en http://midominio.com.
+7. Configuración de HTTPS con Certbot y Let's Encrypt
+1.	Instalar Certbot:
+Bash
+sudo apt install certbot python3-certbot-nginx -y
+2.	Obtener y configurar el certificado SSL: Certbot lo hará todo automáticamente. Reemplace sudominio.com con su dominio.
+Bash
+sudo certbot --nginx -d sudominio.com -d www.midominio.com
+Siga las instrucciones en pantalla. Se le pedirá un email y que acepte los términos de servicio. Elija la opción de redirigir todo el tráfico HTTP a HTTPS.
+Certbot configurará Nginx para usar SSL y también creará una tarea programada (cronjob) para renovar el certificado automáticamente antes de que expire.
+Nuetra aplicación a este punto,  IA-METRIKS ya está desplegada de forma segura y profesional en https://midominio.com.
+8. Mantenimiento y Actualizaciones
+Para actualizar su aplicación con nuevos cambios desde su repositorio de Git:
+1.	Conéctarnos al servidor vía SSH: ssh sudousuario@su_ip_publica
+2.	Naveguemos al directorio del proyecto: cd ia-metriks
+3.	Pongamos la aplicación en modo de mantenimiento (opcional pero recomendado).
+4.	Traiga los últimos cambios: git pull
+5.	Active el entorno virtual: source venv/bin/activate
+6.	Instale cualquier nueva dependencia: pip install -r requirements.txt
+7.	Reinicie el servicio de Gunicorn para aplicar los cambios: sudo systemctl restart iametriks
