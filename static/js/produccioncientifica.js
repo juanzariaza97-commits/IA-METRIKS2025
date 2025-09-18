@@ -171,17 +171,65 @@ function renderizarMetricasProduccion(datos) {
     `;
 }
 
-function guardarProgresoProduccionCientifica() {
-    
+// ----------------- FUNCIONES DE BOTONES -----------------
+
+function guardarProduccion() {
+    const data = {
+        query: document.getElementById('produccion-query').value,
+        yearFrom: document.getElementById('produccion-year-from').value,
+        yearTo: document.getElementById('produccion-year-to').value,
+        results: graficoProduccion ? graficoProduccion.data : null
+    };
+    localStorage.setItem('produccionCientifica', JSON.stringify(data));
+    alert('Progreso de Producción Científica guardado con éxito.');
     console.log("Guardando progreso de producción científica...");
-
-    // Ejemplo de implementación:
-    const formData = new FormData(document.getElementById('form-ideacion'));
-    const datos = Object.fromEntries(formData.entries());
-    localStorage.setItem('produccionCientifica', JSON.stringify(datos));
-
-    return true;
 }
 
-console.log("✅ main.js cargado - guardarProgresoProduccionCientifica definida:", 
-            typeof guardarProgresoProduccionCientifica === 'function');
+async function exportarProduccionPDF() {
+    const modalBody = document.querySelector('#modal-produccion .modal-body');
+    if (!modalBody) {
+        alert("Error: No se encontró el contenido del modal para exportar.");
+        return;
+    }
+    if (typeof window.jspdf === 'undefined' || typeof html2canvas === 'undefined') {
+        alert('No se pueden generar PDFs. Faltan las librerías jsPDF o html2canvas.');
+        return;
+    }
+
+    const spinner = document.createElement('div');
+    spinner.className = 'arbol-notification info';
+    spinner.textContent = 'Generando PDF, por favor espere...';
+    document.body.appendChild(spinner);
+
+    try {
+        const { jsPDF } = window.jspdf;
+        const canvas = await html2canvas(modalBody, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' });
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF({ orientation: 'l', unit: 'px', format: 'a4' });
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const canvasWidth = canvas.width;
+        const canvasHeight = canvas.height;
+        const ratio = Math.min(pdfWidth / canvasWidth, pdfHeight / canvasHeight);
+        const scaledWidth = canvasWidth * ratio;
+        const scaledHeight = canvasHeight * ratio;
+        
+        pdf.addImage(imgData, 'PNG', 0, 0, scaledWidth, scaledHeight);
+        pdf.save('produccion-cientifica.pdf');
+    } catch (error) {
+        console.error("Error al generar el PDF de producción científica:", error);
+        alert("Ocurrió un error al generar el PDF.");
+    } finally {
+        spinner.remove();
+    }
+}
+
+function ToS() {
+    guardarProduccion();
+    cerrarModal();
+    abrirModalToS();
+}
+
+window.exportarProduccionPDF = exportarProduccionPDF;
+window.guardarProduccion = guardarProduccion;
+window.ToS = ToS;

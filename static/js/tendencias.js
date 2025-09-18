@@ -89,23 +89,64 @@ function cargarDatosProspectiva() {
     }
 }
 
-// ----------------- Exportación a PDF -----------------
+// --- FUNCIONES DE BOTONES --- 
+
+/**
+ * Guarda el progreso del formulario de tendencias.
+ */
+function guardarTendencias() {
+    guardarDatosProspectiva();
+    alert("Progreso de Tendencias y Prospectiva guardado con éxito.");
+}
+
+/**
+ * Genera un PDF del contenido del modal de tendencias.
+ */
 async function exportarProspectivaPDF() {
-    alert("Función de exportación en desarrollo.");
-    // Lógica para capturar las dos columnas con html2canvas y generar un PDF
+    if (typeof window.jspdf === 'undefined' || typeof html2canvas === 'undefined') {
+        alert('No se pueden generar PDFs. Faltan las librerías jsPDF o html2canvas.');
+        return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const modalBody = document.querySelector('#modal-tendencias .modal-body-columns');
+    if (!modalBody) {
+        alert("Error: No se encontró el contenido del modal para exportar.");
+        return;
+    }
+
+    const spinner = document.createElement('div');
+    spinner.className = 'arbol-notification info';
+    spinner.textContent = 'Generando PDF, por favor espere...';
+    document.body.appendChild(spinner);
+
+    try {
+        const canvas = await html2canvas(modalBody, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' });
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF({ orientation: 'p', unit: 'px', format: 'a4' });
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const ratio = pdfWidth / canvas.width;
+        const scaledImgHeight = canvas.height * ratio;
+        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, scaledImgHeight);
+        pdf.save('analisis-prospectiva.pdf');
+    } catch (error) {
+        console.error("Error al generar el PDF:", error);
+        alert("Ocurrió un error al generar el PDF.");
+    } finally {
+        spinner.remove();
+    }
 }
 
-function guardarProgresoTendencias() {
-    // Tu lógica para guardar los datos de las tendencias
-    console.log("Guardando progreso de tendencias...");
-
-    // Ejemplo de implementación:
-    const formData = new FormData(document.getElementById('form-ideacion'));
-    const datos = Object.fromEntries(formData.entries());
-    localStorage.setItem('tendencias', JSON.stringify(datos));
-
-    return true;
+/**
+ * Guarda el progreso y navega al siguiente modal de vigilancia tecnológica.
+ */
+function vigilanciatecnologica() {
+    guardarTendencias(); // Guarda el progreso actual
+    cerrarModal(); // Cierra el modal de tendencias
+    abrirModal('modal-vigilancia-tecnologica'); // Abre el siguiente modal
 }
 
-console.log("✅ main.js cargado - guardarProgresoTendencias definida:", 
-            typeof guardarProgresoTendencias === 'function');
+// Exponer las funciones al scope global para que data-action funcione
+window.guardarTendencias = guardarTendencias;
+window.exportarProspectivaPDF = exportarProspectivaPDF;
+window.vigilanciatecnologica = vigilanciatecnologica;

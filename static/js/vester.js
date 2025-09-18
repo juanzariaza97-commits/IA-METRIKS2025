@@ -8,10 +8,23 @@ let vesterVariables = [];
 function abrirModalVester() {
     document.getElementById('modal-vester').classList.add('show');
     // Cargar variables guardadas o intentar autollenar
-    const savedVars = JSON.parse(localStorage.getItem('vester_variables'));
-    if (savedVars && savedVars.length > 0) {
-        vesterVariables = savedVars;
+    const savedData = JSON.parse(localStorage.getItem('vester_data'));
+    if (savedData && savedData.variables && savedData.variables.length > 0) {
+        vesterVariables = savedData.variables;
         renderVesterVariables();
+        // Restore matrix values
+        setTimeout(() => {
+            if (savedData.matrix) {
+                document.querySelectorAll('#matrix-container select').forEach(sel => {
+                    const row = parseInt(sel.dataset.row);
+                    const col = parseInt(sel.dataset.col);
+                    if (savedData.matrix[row] && savedData.matrix[row][col] !== undefined) {
+                        sel.value = savedData.matrix[row][col];
+                    }
+                });
+                updateVesterCharts();
+            }
+        }, 100);
     } else {
         autollenarVester();
     }
@@ -50,7 +63,6 @@ function renderVesterVariables() {
         `;
         list.appendChild(div);
     });
-    localStorage.setItem('vester_variables', JSON.stringify(vesterVariables));
     renderVesterMatrix();
 }
 
@@ -211,10 +223,6 @@ function interpretarResultadosVester(dataPoints, midInfluence, midDependence) {
     `;
 }
 
-/**
- * Exporta el contenido completo del dashboard de Vester a un archivo PDF.
- * Utiliza html2canvas para capturar el layout como una imagen.
- */
 async function exportarVesterPDF() {
     const modalBody = document.querySelector('#modal-vester .modal-body-vester');
     if (!modalBody) {
@@ -227,13 +235,12 @@ async function exportarVesterPDF() {
     try {
         const { jsPDF } = window.jspdf;
         const canvas = await html2canvas(modalBody, { 
-            scale: 1.5, // Aumentar la escala para una mejor resolución de imagen
-            backgroundColor: '#f0f6ff' // Usar el color de fondo del modal
+            scale: 1.5, 
+            backgroundColor: '#f0f6ff'
         });
         
         const imgData = canvas.toDataURL('image/png');
         
-        // Crear PDF en formato A4 vertical
         const pdf = new jsPDF('p', 'mm', 'a4'); 
         const pdfWidth = pdf.internal.pageSize.getWidth();
         const pdfHeight = pdf.internal.pageSize.getHeight();
@@ -244,7 +251,6 @@ async function exportarVesterPDF() {
         let heightLeft = imgHeight;
         let position = 0;
 
-        // Añadir la imagen al PDF, agregando páginas si es necesario
         pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
         heightLeft -= pdfHeight;
 
@@ -263,17 +269,31 @@ async function exportarVesterPDF() {
     }
 }
 
-function guardarProgresoVester() {
-    // Tu lógica para guardar los datos de la matriz de Vester
-    console.log("Guardando progreso de matriz de Vester...");
+function guardarVester() {
+    const matrix = [];
+    document.querySelectorAll('#matrix-container select').forEach(sel => {
+        const row = parseInt(sel.dataset.row);
+        const col = parseInt(sel.dataset.col);
+        if (!matrix[row]) {
+            matrix[row] = [];
+        }
+        matrix[row][col] = parseInt(sel.value);
+    });
 
-    // Ejemplo de implementación:
-    const formData = new FormData(document.getElementById('form-ideacion'));
-    const datos = Object.fromEntries(formData.entries());
-    localStorage.setItem('matrizVester', JSON.stringify(datos));
-
-    return true;
+    const data = {
+        variables: vesterVariables,
+        matrix: matrix
+    };
+    localStorage.setItem('vester_data', JSON.stringify(data));
+    alert('Progreso de la Matriz de Vester guardado con éxito.');
 }
 
-console.log("✅ main.js cargado - guardarProgresoMatrizVester definida:", 
-            typeof guardarProgresoMatrizVester === 'function');
+function mapaEstrategico() {
+    guardarVester();
+    cerrarModal();
+    abrirModalMapaEstrategico();
+}
+
+window.mapaEstrategico = mapaEstrategico;
+window.guardarVester = guardarVester;
+window.exportarVesterPDF = exportarVesterPDF;

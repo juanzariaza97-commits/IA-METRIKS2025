@@ -55,7 +55,7 @@
             element?.addEventListener('click', handler, { signal });
         };
 
-        addClickListener('[data-action="guardarProgresoArbolObj"]', guardarProgresoArbolObj);
+        addClickListener('[data-action="guardarProgresoArbolObjetivos"]', guardarProgresoArbolObj);
         addClickListener('[data-action="autollenarArbolObjetivos"]', autollenarArbolObjetivos);
         addClickListener('[data-action="addObjEspecifico"]', addObjEspecifico);
         addClickListener('[data-action="addFin"]', addFin);
@@ -406,5 +406,10 @@
             spinner.remove();
         }
     }
+
+    // Exponer funciones al scope global para data-action
+    window.imprimirArbolObjetivosPDF = imprimirArbolObjetivosPDF;
+    window.ponderaciondeobjetivos = siguientePonderacionObjetivos;
+    window.guardarProgresoArbolObjetivos = guardarProgresoArbolObj;
 
 })();

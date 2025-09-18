@@ -209,10 +209,8 @@ async function generarIdeacionPDF(data) {
 }
 
 function guardarProgresoIdeacion() {
-    // Tu lógica para guardar los datos de la ecuación de búsqueda
     console.log("Guardando progreso de ideación...");
     
-    // Ejemplo de implementación:
     const formData = new FormData(document.getElementById('form-ideacion'));
     const datos = Object.fromEntries(formData.entries());
     localStorage.setItem('ideacion', JSON.stringify(datos));
@@ -220,5 +218,11 @@ function guardarProgresoIdeacion() {
     return true;
 }
 
-console.log("✅ main.js cargado - guardarProgresoIdeacion definida:", 
-            typeof guardarProgresoIdeacion === 'function');
+function MatrizVester() {
+    guardarProgresoIdeacion();
+    cerrarModal();
+    abrirModalVester();
+}
+
+window.guardarProgresoIdeacion = guardarProgresoIdeacion;
+window.MatrizVester = MatrizVester;

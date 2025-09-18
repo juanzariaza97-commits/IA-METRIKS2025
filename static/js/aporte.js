@@ -9,14 +9,17 @@ let datosMatrizAporte = {
 graficoAporteRanking = null;
 chartAporte = null;
 
-
-
-
-
 // ----------------- Abrir -----------------
 function abrirModalAporte() {
     document.getElementById('modal-aporte').classList.add('show');
-    autollenarMatrizAporte();
+    const savedData = JSON.parse(localStorage.getItem('aporte_data'));
+    if (savedData) {
+        datosMatrizAporte = savedData;
+        renderizarMatrizAporte();
+        actualizarAnalisisAporte();
+    } else {
+        autollenarMatrizAporte();
+    }
 }
 
 // ----------------- Autollenado Inteligente -----------------
@@ -171,17 +174,17 @@ async function exportarAportePDF() {
     pdf.save('analisis-aporte-estrategico.pdf');
 }
 
-function guardarProgresoAporte() {
-    // Tu lógica para guardar los datos de los aportes
-    console.log("Guardando progreso de aportes...");
-
-    // Ejemplo de implementación:
-    const formData = new FormData(document.getElementById('form-ideacion'));
-    const datos = Object.fromEntries(formData.entries());
-    localStorage.setItem('aporte', JSON.stringify(datos));
-
-    return true;
+function guardarAporte() {
+    localStorage.setItem('aporte_data', JSON.stringify(datosMatrizAporte));
+    alert('Progreso de Aporte Estratégico guardado con éxito.');
 }
 
-console.log("✅ main.js cargado - guardarProgresoAporte definida:", 
-            typeof guardarProgresoAporte === 'function');
+function LineaMadurez() {
+    guardarAporte();
+    cerrarModal();
+    abrirModalMadurez();
+}
+
+window.LineaMadurez = LineaMadurez;
+window.guardarAporte = guardarAporte;
+window.exportarAportePDF = exportarAportePDF;

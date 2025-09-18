@@ -6,7 +6,7 @@ function abrirModalMetodologia() {
     autollenarMetodologia(); // Intentar autollenar al abrir
 }
 
-// ----------------- Autollenado Inteligente -----------------
+// ----------------- Autollenado Inteligente ----------------- 
 function autollenarMetodologia() {
     const form = document.getElementById('form-metodologia');
     const dataObjetivos = JSON.parse(localStorage.getItem('arbolObjetivos'));
@@ -41,7 +41,7 @@ function autollenarMetodologia() {
     actualizarDashboardMetodologia(); // Actualizar las tarjetas del dashboard
 }
 
-// ----------------- Dashboard de Resumen -----------------
+// ----------------- Dashboard de Resumen ----------------- 
 function actualizarDashboardMetodologia() {
     const dataObjetivos = JSON.parse(localStorage.getItem('arbolObjetivos'));
     const dataEcuacion = JSON.parse(localStorage.getItem('ecuacionSuper'));
@@ -62,11 +62,11 @@ function actualizarDashboardMetodologia() {
 }
 
 
-// ----------------- Guardado y PDF -----------------
+// ----------------- Guardado y PDF ----------------- 
 function guardarProgresoMetodologia() {
     const form = document.getElementById('form-metodologia');
     const formData = new FormData(form);
-    const data = Object.fromEntries(formData);
+    const data = Object.fromEntries(formData.entries());
     // Añadir el estado de los checkboxes del checklist
     data.prismaChecklist = {};
     document.querySelectorAll('#prisma-checklist input[type="checkbox"]').forEach(cb => {
@@ -135,3 +135,12 @@ async function guardarYGenerarPDFMetodologia() {
     doc.save('protocolo-metodologia.pdf');
     alert('Protocolo guardado y PDF generado.');
 }
+
+function lineademadurez() {
+    guardarProgresoMetodologia();
+    cerrarModal();
+    abrirModalPrisma();
+}
+
+window.guardarYGenerarPDFMetodologia = guardarYGenerarPDFMetodologia;
+window.lineademadurez = lineademadurez;

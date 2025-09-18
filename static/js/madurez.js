@@ -129,8 +129,7 @@ function generarPlanMejora() {
         .sort((a, b) => b.aporte - a.aporte);
         
     if (procesosPrioritarios.length > 0) {
-        html += `<li><strong>Foco Principal:</strong> Los siguientes procesos tienen un alto aporte estratégico pero una baja madurez. Son candidatos ideales para programas de mejora y capacitación:</li>
-                 <ul class="sub-lista">${procesosPrioritarios.map(p => `<li>${p.nombre}</li>`).join('')}</ul>`;
+        html += `<li><strong>Foco Principal:</strong> Los siguientes procesos tienen un alto aporte estratégico pero una baja madurez. Son candidatos ideales para programas de mejora y capacitación:</li>\r\n                 <ul class="sub-lista">${procesosPrioritarios.map(p => `<li>${p.nombre}</li>`).join('')}</ul>`;
     } else {
          html += `<li><strong>Diagnóstico Positivo:</strong> Los procesos con mayor aporte estratégico ya presentan un nivel de madurez adecuado. Se recomienda mantener los esfuerzos.</li>`;
     }
@@ -162,16 +161,22 @@ async function exportarMadurezPDF() {
 }
 
 function guardarProgresoMadurez() {
-    // Tu lógica para guardar los datos de la madurez
     console.log("Guardando progreso de madurez...");
-
-    // Ejemplo de implementación:
-    const formData = new FormData(document.getElementById('form-ideacion'));
-    const datos = Object.fromEntries(formData.entries());
-    localStorage.setItem('madurez', JSON.stringify(datos));
-
+    // Los datos de este modal se guardan en la variable `datosMadurez`
+    localStorage.setItem('datosMadurez', JSON.stringify(datosMadurez));
+    console.log("Datos de Línea de Madurez guardados.");
     return true;
 }
 
-console.log("✅ main.js cargado - guardarProgresoMadurez definida:", 
-            typeof guardarProgresoMadurez === 'function');
+function CalificacionFinal() {
+    guardarProgresoMadurez();
+    cerrarModal();
+    abrirModal('modal-calificacion-final');
+}
+
+// Exponer funciones al scope global para que data-action funcione
+window.autollenarLineaMadurez = autollenarLineaMadurez;
+window.exportarMadurezPDF = exportarMadurezPDF;
+window.CalificacionFinal = CalificacionFinal;
+
+console.log("✅ madurez.js cargado y funciones expuestas.");

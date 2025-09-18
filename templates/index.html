@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link href="https://unpkg.com/vis-network@9.1.2/styles/vis-network.css" rel="stylesheet" />
     <link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}">
+    
+    
 </head>
 
 <body>
@@ -19,7 +21,7 @@
     <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-size:22px; font-weight:bold; letter-spacing:1px; color:#ffffff;">IA-</span>
         <img src="{{ url_for('static', filename='img/logometriks.png') }}" alt="IA-METRIKS" style="height:36px;">
-        <span style="font-size:18px; font-weight:600; color:#eee;">METRIKS · Investigación Aplicada</span>
+        <span style="font-size:18px; font-weight:600; color:#eee;">ETRIKS · Investigación Aplicada</span>
     </div>
     
     <!-- Menú de Navegación -->
@@ -477,11 +479,11 @@
       <div class="modal-column-form">
         <form id="form-vigilancia">
           <section class="modal-section">
-            <button type="button" class="btn"
-              style="background: linear-gradient(135deg, #4f1b9b, #ec407a); color: white; width: 100%;"
-              data-action="autollenarVigilanciaDesdeTendencias">
-              <i class="fas fa-magic"></i> Autollenar desde Tendencias y Prospectiva
+            <!-- Botón degradado morado-rosado -->
+            <button type="button" class="btn degradado morado-rosado" data-action="autollenarVigilanciaDesdeTendencias">
+            <i class="fas fa-magic"></i> Autollenar desde Tendencias y Prospectiva
             </button>
+
           </section>
 
           <section class="modal-section">
@@ -534,9 +536,11 @@
           </div>
           <div class="live-search-container">
             <input type="text" id="live-search-input" placeholder="Probar una palabra clave...">
-            <button class="btn primary" data-action="ejecutarLiveSearch">
-              <i class="fas fa-search"></i> Probar
-            </button>
+            <!-- Botón azul claro -->
+                <button class="btn futurista azul-claro" data-action="ejecutarLiveSearch">
+                <i class="fas fa-search"></i> Probar
+                </button>
+
           </div>
           <div id="live-search-results"></div>
         </section>
@@ -551,15 +555,27 @@
     </div>
 
     <!-- FOOTER -->
-    <footer class="modal-footer">
-      <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
-      <button type="button" class="btn primary" data-action="guardarVigilancia">
-        <i class="fas fa-save"></i> Guardar y Generar PDF
-      </button>
-      <button type="button" class="btn success" data-action="irProduccionCientifica">
-        <i class="fas fa-arrow-right"></i> Siguiente
-      </button>
-    </footer>
+   <footer class="modal-footer">
+  <!-- Botón a la izquierda -->
+  <button type="button" class="btn secondary btn-custom" data-modal-close>
+    Cerrar
+  </button>
+
+  <!-- Botones alineados a la derecha -->
+  <div class="footer-actions-right">
+    <button type="button" class="btn primary btn-custom" data-action="guardarVigilancia">
+      <i class="fas fa-save"></i> Guardar
+    </button>
+
+    <button type="button" class="btn primary btn-custom" data-action="ExportarVigilancia">
+      <i class="fas fa-file-pdf"></i> PDF
+    </button>
+
+    <button type="button" class="btn success btn-custom" data-action="irProduccionCientifica">
+      <i class="fas fa-arrow-right"></i> Siguiente
+    </button>
+  </div>
+</footer>
   </div>
 </div>
 
@@ -579,9 +595,10 @@
             <div class="modal-column-form">
                 <form id="form-metodologia">
                     <section class="fancy-section">
-                         <button type="button" class="btn" style="background: linear-gradient(135deg, #28a745, #17a2b8); color: white; width: 100%;" data-action="autollenarMetodologia">
-                            <i class="fas fa-magic"></i> Autollenar Protocolo desde Pasos Anteriores
-                        </button>
+                         <button type="button" class="btn btn-verde-azul" data-action="autollenarMetodologia">
+  <i class="fas fa-magic"></i> Autollenar Protocolo desde Pasos Anteriores
+</button>
+
                     </section>
                     
                     <section class="fancy-section">
@@ -650,17 +667,23 @@
             </div>
         </div>
         <footer class="modal-footer">
-            <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
-            <button type="button" class="btn primary" data-action="guardarYGenerarPDFMetodologia">
-                <i class="fas fa-save"></i> Guardar y Exportar PDF
-            </button>
-            <button type="button" class="btn success" data-action="lineademadurez">
-        <i class="fas fa-arrow-right"></i> Siguiente
-      </button>
-      <button type="button" class="btn success" data-action="prisma">
-        <i class="fas fa-arrow-right"></i> Siguiente
-      </button>
-        </footer>
+  <!-- Botón izquierda -->
+  <button type="button" class="btn secondary btn-custom" data-modal-close>
+    Cerrar
+  </button>
+
+  <!-- Botones derecha -->
+  <div class="footer-actions-right">
+    <button type="button" class="btn primary btn-custom" data-action="guardarYGenerarPDFMetodologia">
+      <i class="fas fa-save"></i> Guardar y Exportar PDF
+    </button>
+
+    <button type="button" class="btn success btn-custom" data-action="lineademadurez">
+      <i class="fas fa-arrow-right"></i> Siguiente
+    </button>
+  </div>
+</footer>
+
     </div>
 </div>
 
@@ -675,19 +698,23 @@
 
     <div class="modal-body-dashboard-mapa">
         <div class="mapa-nav">
-            <button class="mapa-nav-btn active" data-vista="dofa">
-                <i class="fas fa-th"></i> Análisis DOFA
-            </button>
-                <button class="mapa-nav-btn" data-vista="perspectivas">
-                    <i class="fas fa-sitemap"></i> Mapa de Perspectivas
-                </button>
-                <button class="mapa-nav-btn" data-vista="acciones">
-                    <i class="fas fa-tasks"></i> Plan de Acción
-                </button>
-                <div class="mapa-autofill">
-                     <button type="button" class="btn" data-action="autollenarMapaEstrategico">
-                        <i class="fas fa-magic"></i> Autollenar Dashboard
-                    </button>
+           <button class="mapa-nav-btn active" data-vista="dofa">
+  <i class="fas fa-th"></i> Análisis DOFA
+</button>
+
+<button class="mapa-nav-btn" data-vista="perspectivas">
+  <i class="fas fa-sitemap"></i> Mapa de Perspectivas
+</button>
+
+<button class="mapa-nav-btn" data-vista="acciones">
+  <i class="fas fa-tasks"></i> Plan de Acción
+</button>
+
+<!-- Botón de acción extra con estilo ya definido (azul claro para diferenciar) -->
+<div class="mapa-autofill">
+  <button type="button" class="btn btn-azul-claro" data-action="autollenarMapaEstrategico">
+    <i class="fas fa-magic"></i> Autollenar Dashboard
+  </button>
                 </div>
             </div>
 
@@ -716,15 +743,24 @@
                 </div>
             </div>
         </div>
-        <footer class="modal-footer">
-            <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
-            <button type="button" class="btn primary" data-action="exportarHojaDeRutaPDF">
-                <i class="fas fa-file-pdf"></i> Exportar Hoja de Ruta PDF
-            </button>
-          <button type="button" class="btn success" data-action="aportestrategico">
-        <i class="fas fa-arrow-right"></i> Siguiente
-      </button>
-        </footer>
+       <footer class="modal-footer">
+  <!-- Botón izquierda -->
+  <button type="button" class="btn secondary btn-custom" data-modal-close>
+    Cerrar
+  </button>
+
+  <!-- Botones derecha -->
+  <div class="footer-actions-right">
+    <button type="button" class="btn primary btn-custom" data-action="exportarHojaDeRutaPDF">
+      <i class="fas fa-file-pdf"></i> Exportar Hoja de Ruta PDF
+    </button>
+
+    <button type="button" class="btn success btn-custom" data-action="aportestrategico">
+      <i class="fas fa-arrow-right"></i> Siguiente
+    </button>
+  </div>
+</footer>
+
     </div>
 </div>
 
@@ -744,9 +780,10 @@
             <div class="modal-column-form">
                 <form id="form-ideacion">
                     <section class="modal-section">
-                         <button type="button" class="btn" style="background: linear-gradient(135deg, #ffc107, #fd7e14); color: white; width: 100%;" data-action="autollenarIdeacion">
-                            <i class="fas fa-magic"></i> Consolidar Información y Autollenar
-                        </button>
+                         <!-- Botón degradado amarillo-naranja -->
+<button type="button" class="btn btn-amarillo-naranja" data-action="autollenarIdeacion">
+  <i class="fas fa-magic"></i> Consolidar Información y Autollenar
+</button
                     </section>
                     <section class="modal-section">
                         <h3>1. Identificación del Proyecto</h3>
@@ -784,20 +821,32 @@
                     <div class="gantt-actions">
                         <input type="text" id="gantt-new-task" placeholder="Nueva actividad...">
                         <input type="number" id="gantt-new-duration" placeholder="Duración (días)" value="7">
-                        <button class="btn primary" data-action="addGanttTask">+ Añadir</button>
+                        <!-- Botón sobrio reutilizado -->
+<button class="btn btn-sobrio" data-action="addGanttTask">
+  + Añadir
+</button>
                     </div>
                 </section>
             </div>
         </div>
         <footer class="modal-footer">
-            <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
-            <button type="button" class="btn primary" data-action="guardarIdeacion">
-                <i class="fas fa-save"></i> Guardar y Generar PDF
-            </button>
-            <button type="button" class="btn success" data-action="MatrizVester">
-        <i class="fas fa-arrow-right"></i> Siguiente
-      </button>
-        </footer>
+  <!-- Botón izquierda -->
+  <button type="button" class="btn secondary btn-custom" data-modal-close>
+    Cerrar
+  </button>
+
+  <!-- Botones derecha -->
+  <div class="footer-actions-right">
+    <button type="button" class="btn primary btn-custom" data-action="guardarIdeacion">
+      <i class="fas fa-save"></i> Guardar y Generar PDF
+    </button>
+
+    <button type="button" class="btn success btn-custom" data-action="MatrizVester">
+      <i class="fas fa-arrow-right"></i> Siguiente
+    </button>
+  </div>
+</footer>
+
     </div>
 </div>
 
@@ -813,12 +862,16 @@
         <div class="modal-body-vester">
             <section class="modal-section vester-step">
                 <h3><span class="step-circle">1</span> Definir Variables Estratégicas</h3>
-                <button type="button" class="btn" style="background: linear-gradient(135deg, #fd7e14, #ffc107); color: white; width: 100%; margin-bottom: 15px;" data-action="autollenarVester">
-                    <i class="fas fa-magic"></i> Importar Objetivos como Variables
-                </button>
+                <!-- Botón degradado amarillo-naranja -->
+<button type="button" class="btn btn-amarillo-naranja" data-action="autollenarVester" style="margin-bottom: 15px;">
+  <i class="fas fa-magic"></i> Importar Objetivos como Variables
+</button>
                 <div id="variables-list">
                     </div>
-                <button type="button" class="btn primary" data-action="addVariableVester">+ Añadir Variable Manualmente</button>
+                <!-- Botón sobrio reutilizado -->
+<button type="button" class="btn btn-sobrio" data-action="addVariableVester">
+  + Añadir Variable Manualmente
+</button>
             </section>
 
             <section class="modal-section vester-step">
@@ -845,15 +898,23 @@
             </section>
         </div>
         <footer class="modal-footer">
-            <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
-            <button type="button" class="btn primary" data-action="exportarVesterPDF">
-                <i class="fas fa-file-pdf"></i> Exportar Análisis PDF
-            </button>
-     <button type="button" class="btn success" data-action="mapaEstrategico">
-        <i class="fas fa-arrow-right"></i> Siguiente
-      </button>
+  <!-- Botón izquierda -->
+  <button type="button" class="btn secondary btn-custom" data-modal-close>
+    Cerrar
+  </button>
 
-        </footer>
+  <!-- Botones derecha -->
+  <div class="footer-actions-right">
+    <button type="button" class="btn primary btn-custom" data-action="exportarVesterPDF">
+      <i class="fas fa-file-pdf"></i> Exportar Análisis PDF
+    </button>
+
+    <button type="button" class="btn success btn-custom" data-action="mapaEstrategico">
+      <i class="fas fa-arrow-right"></i> Siguiente
+    </button>
+  </div>
+</footer>
+
     </div>
 </div>
  
@@ -947,20 +1008,28 @@
     </form>
 
     <footer class="modal-footer">
-      <div class="footer-actions-left">
-        <button type="button" class="btn secondary" data-modal-close>
-          <i class="fas fa-times"></i> Cerrar
-        </button>
-      </div>
-      <div class="footer-actions-right">
-        <button type="button" class="btn secondary" data-action="guardarProgresoArbol">
-          <i class="fas fa-save"></i> Guardar Progreso
-        </button>
-        <button type="button" class="btn primary" data-action="guardarYContinuarAlArbolDeObjetivos">
-          Siguiente <i class="fas fa-arrow-right"></i>
-        </button>
-      </div>
-    </footer>
+  <!-- Botón izquierda -->
+  <button type="button" class="btn secondary btn-custom" data-modal-close>
+    Cerrar
+  </button>
+
+  <!-- Botones derecha -->
+  <div class="footer-actions-right">
+    <!-- Aquí puedes poner los botones que necesite tu modal -->
+    <button type="button" class="btn primary btn-custom" data-action="guardarAlgo">
+      <i class="fas fa-save"></i> Guardar
+    </button>
+
+    <button type="button" class="btn primary btn-custom" data-action="exportarAlgoPDF">
+      <i class="fas fa-file-pdf"></i> Exportar PDF
+    </button>
+
+    <button type="button" class="btn success btn-custom" data-action="siguientePaso">
+      <i class="fas fa-arrow-right"></i> Siguiente
+    </button>
+  </div>
+</footer>
+
   </div>
 </div>
 
@@ -1004,7 +1073,11 @@
             <section class="fancy-section">
               <h3>
                 <i class="fas fa-cogs"></i> Objetivos Específicos (Medios)
-                <button type="button" class="btn primary" data-action="addObjEspecifico">+ Añadir</button>
+               
+                <!-- Botón futurista sobrio -->
+                <button type="button" class="btn futurista" data-action="addObjEspecifico">+ Añadir</button>
+
+
               </h3>
               <div id="obj-especificos-container" data-action="actualizarArbolObjetivosVis"></div>
             </section>
@@ -1012,15 +1085,17 @@
             <section class="fancy-section">
               <h3>
                 <i class="fas fa-trophy"></i> Fines (Impactos)
-                <button type="button" class="btn primary" data-action="addFin">+ Añadir</button>
+                <button type="button" class="btn futurista" data-action="addObjEspecificon">+ Añadir</button>
               </h3>
               <div id="fines-container" data-action="actualizarArbolObjetivosVis"></div>
             </section>
 
             <section class="fancy-section">
-              <button type="button" class="btn" style="background: linear-gradient(135deg, #28a745, #17a2b8); color: white; width: 100%;" data-action="autollenarArbolObjetivos">
+              <!-- Botón bonito con degradado -->
+                <button type="button" class="btn degradado" data-action="autollenarArbolObjetivos">
                 <i class="fas fa-sync-alt"></i> Autollenar desde Árbol de Problemas
-              </button>
+                </button>
+
             </section>
           </form>
         </div>
@@ -1028,17 +1103,27 @@
     </div>
 
     <footer class="modal-footer">
-      <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
-      <button type="button" class="btn secondary" data-action="guardarProgresoArbolObjetivos">
-        <i class="fas fa-save"></i> Guardar Progreso
-      </button>
-      <button type="button" class="btn secondary" data-action="imprimirArbolObjetivosPDF">
-        <i class="fas fa-print"></i> PDF
-      </button>
-      <button type="button" class="btn success" data-action="ponderaciondeobjetivos">
-        <i class="fas fa-arrow-right"></i> Siguiente
-      </button>
-    </footer>
+  <!-- Botón izquierda -->
+  <button type="button" class="btn secondary btn-custom" data-modal-close>
+    Cerrar
+  </button>
+
+  <!-- Botones derecha -->
+  <div class="footer-actions-right">
+    <button type="button" class="btn secondary btn-custom" data-action="guardarProgresoArbolObjetivos">
+      <i class="fas fa-save"></i> Guardar
+    </button>
+
+    <button type="button" class="btn secondary btn-custom" data-action="imprimirArbolObjetivosPDF">
+      <i class="fas fa-print"></i> PDF
+    </button>
+
+    <button type="button" class="btn success btn-custom" data-action="ponderaciondeobjetivos">
+      <i class="fas fa-arrow-right"></i> Siguiente
+    </button>
+  </div>
+</footer>
+
   </div>
 </div>
 
@@ -1057,9 +1142,11 @@
             <div class="modal-column-form">
                 <form id="form-prisma" data-action="actualizarDiagramaPrisma">
                     <section class="prisma-section">
-                         <button type="button" class="btn" style="background: linear-gradient(135deg, #007bff, #6610f2); color: white; width: 100%;" data-action="autollenarPrisma">
+                         <!-- Botón reutilizando estilos -->
+                            <button type="button" class="btn degradado azul-morado" data-action="autollenarPrisma">
                             <i class="fas fa-magic"></i> Autollenar Registros Identificados
-                        </button>
+                            </button>
+
                     </section>
 
                     <section class="prisma-section">
@@ -1111,15 +1198,19 @@
                 </section>
             </div>
         </div>
-        <footer class="modal-footer">
-            <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
-            <button type="button" class="btn primary" data-action="exportarPrismaPDF">
-                <i class="fas fa-file-pdf"></i> Exportar PDF
-            </button>
-            <button type="button" class="btn success" data-action="tablaideacion">
-                <i class="fas fa-arrow-right"></i> Siguiente
-            </button>
-        </footer>
+       <footer class="modal-footer">
+    <button type="button" class="btn secondary" data-modal-close>
+        <i class="fas fa-times"></i> Cerrar
+    </button>
+    <button type="button" class="btn primary" data-action="guardaryexportarPrismaPDF">
+        <i class="fas fa-file-pdf"></i> PDF
+    </button>
+    <button type="button" class="btn success" data-action="tablaideacion">
+        <i class="fas fa-arrow-right"></i> Siguiente
+    </button>
+</footer>
+
+
     </div>
 </div>
 
@@ -1138,16 +1229,22 @@
                 <div class="ecuacion-builder">
                     <section class="super-section">
                         <h3><i class="fas fa-sync-alt"></i> Asistente de Llenado</h3>
-                        <button type="button" class="btn" style="background: #28a745; color: white; width: 100%;" data-action="autollenarEcuacionDesdeObjetivos">
+                        <!-- Botón reutilizando estilos -->
+                            <button type="button" class="btn degradado verde" data-action="autollenarEcuacionDesdeObjetivos">
                             Importar desde Árbol de Objetivos
-                        </button>
+                            </button>
+
                     </section>
                     
                     <section class="super-section">
                         <h3><i class="fas fa-tags"></i> Términos Clave y Sinónimos (unidos por OR)</h3>
                         <div id="keywords-super">
                             </div>
-                        <button type="button" class="btn primary" data-action="addKeywordRow">+ Añadir Término</button>
+                        <!-- Botón sobrio reutilizable -->
+                            <button type="button" class="btn futurista" data-action="addKeywordRow">
+                            + Añadir Término
+                            </button>
+
                     </section>
                     
                     <section class="super-section">
@@ -1163,16 +1260,20 @@
                         <h3><i class="fas fa-code"></i> Ecuación Generada</h3>
                         <textarea id="ecuacionLive" rows="8" readonly></textarea>
                         <div class="eq-actions">
-                            <button type="button" class="btn copy-btn" data-action="copyEquation">📋 Copiar</button>
-                            <button type="button" class="btn primary" data-action="ejecutarEcuacionEnBusquedaPrincipal">
-                                <i class="fas fa-search"></i> Buscar con esta Ecuación
-                            </button>
+                            <!-- Sobrios -->
+                            <button type="button" class="btn futurista" data-action="copyEquation">📋 Copiar</button>
+                            <button type="button" class="btn futurista" data-action="ejecutarEcuacionEnBusquedaPrincipal">Ejecutar</button>
+
                         </div>
                     </section>
                     
                     <section class="super-section">
                         <h3><i class="fas fa-eye"></i> Previsualización Rápida</h3>
-                        <button type="button" class="btn secondary" data-action="previewEquation">Consultar en APIs</button>
+                        <!-- Azul claro -->
+                            <button type="button" class="btn futurista azul-claro" data-action="previewEquation">
+                            Consultar en APIs
+                            </button>
+
                         <div id="apiPreview" class="api-preview"></div>
                     </section>
                 </div>
@@ -1184,7 +1285,6 @@
             <button type="button" class="btn secondary" data-action="guardarProgresoSuper">
                 <i class="fas fa-save"></i> Guardar
             </button>
-
             <button type="button" class="btn primary" data-action="imprimirEcuacionPDF">
                 <i class="fas fa-file-pdf"></i> PDF
             </button>
@@ -1267,12 +1367,14 @@
                     <section class="bitacora-section">
                         <h4><i class="fas fa-search"></i> Consulta de Búsqueda</h4>
                         <textarea id="tabQuery" rows="4" placeholder="Escriba o importe una ecuación de búsqueda..."></textarea>
-                        <button type="button" class="btn secondary" data-action="autollenarTabulada" style="width:100%; margin-bottom: 10px;">
-                            <i class="fas fa-sync-alt"></i> Usar Ecuación Avanzada
-                        </button>
-                        <button type="button" class="btn primary" data-action="buscarTabulada" style="width:100%;">
-                            <i class="fas fa-play"></i> Ejecutar Búsqueda
-                        </button>
+                     <!-- Sobrio -->
+<button type="button" class="btn btn-sobrio" data-action="autollenarTabulada" style="width:100%; margin-bottom: 10px;">
+  <i class="fas fa-sync-alt"></i> Usar Ecuación Avanzada
+</button>
+          <!-- Azul claro -->
+<button type="button" class="btn btn-azul-claro" data-action="buscarTabulada" style="width:100%;">
+  <i class="fas fa-play"></i> Ejecutar Búsqueda
+</button>
                     </section>
                     <section class="bitacora-section">
                         <h4><i class="fas fa-database"></i> Fuentes de Datos</h4>
@@ -1319,9 +1421,10 @@
                     <h4><i class="fas fa-shopping-cart"></i> Artículos Seleccionados (<span id="seleccionCounter">0</span>/5)</h4>
                     <ul id="listaSeleccionados" class="lista-seleccionados">
                         </ul>
-                    <button id="btnGuardarSeleccion" class="btn primary" style="width:100%;" data-action="guardarSeleccionPrincipal" disabled>
-                        Guardar Selección para Autollenado
-                    </button>
+                    <!-- Degradado morado-rosado -->
+<button id="btnGuardarSeleccion" class="btn btn-morado-rosado" style="width:100%;" data-action="guardarSeleccionPrincipal" disabled>
+  Guardar Selección para Autollenado
+</button>
                 </section>
             </div>
         </div>
@@ -1331,6 +1434,15 @@
             <button type="button" class="btn primary" data-action="exportarTabuladaCSV">
                 <i class="fas fa-file-csv"></i> Exportar CSV
             </button>
+            <button type="button" class="btn secondary" data-action="guardarTabulada">
+          <i class="fas fa-save"></i> Guardar
+        </button>
+        <button type="button" class="btn secondary" data-action="imprimirTabuladaPDF">
+        <i class="fas fa-print"></i> PDF
+      </button>
+        <button type="button" class="btn primary" data-action="ContinuarMetodologia">
+          Siguiente <i class="fas fa-arrow-right"></i>
+        </button>
         </footer>
     </div>
 </div>
@@ -1406,12 +1518,18 @@
                 <section class="colaboracion-section">
                     <h3><i class="fas fa-cogs"></i> 1. Configuración del Análisis</h3>
                     <textarea id="colaboracion-query" rows="3" placeholder="Término o ecuación de búsqueda..."></textarea>
-                    <button type="button" class="btn secondary" data-action="autollenarColaboracion" style="width:100%; margin: 5px 0;">
-                        <i class="fas fa-sync-alt"></i> Usar Ecuación Avanzada
-                    </button>
-                    <button type="button" class="btn primary" data-action="analizarColaboracion" style="width:100%;">
-                        <i class="fas fa-play"></i> Analizar Redes de Colaboración
-                    </button>
+                    <!-- Autollenar (degradado morado-rosado) -->
+<button type="button" class="btn degradado morado-rosado full-width mb-5"
+        data-action="autollenarColaboracion">
+  <i class="fas fa-sync-alt"></i> Usar Ecuación Avanzada
+</button>
+
+<!-- Analizar (azul claro sobrio) -->
+<button type="button" class="btn futurista azul-claro full-width"
+        data-action="analizarColaboracion">
+  <i class="fas fa-play"></i> Analizar Redes de Colaboración
+</button>
+
                 </section>
                 <section class="colaboracion-section">
                     <h3><i class="fas fa-globe-americas"></i> 2. Mapa de Producción por País</h3>
@@ -1503,29 +1621,29 @@
         <div class="modal-body modal-tos-body">
             <section class="modal-section tos-search-section">
                 <input id="tosQuery" type="text" placeholder="Tema o pregunta de investigación…" />
-                <button type="button" class="btn primary" data-action="generarToS">
-                    <i class="fas fa-rocket"></i> Generar Mapa
+                            <button type="button" class="btn degradado azul-morado" data-action="generarToS">
+                <i class="fas fa-rocket"></i> Generar Mapa
                 </button>
-                 <button type="button" class="btn secondary" data-action="autollenarToS">
-                    <i class="fas fa-sync-alt"></i> Usar Foco de Vigilancia
-                </button>
+                            <button type="button" class="btn degradado verde-aqua" data-action="autollenarToS">
+            <i class="fas fa-sync-alt"></i> Usar Foco de Vigilancia
+            </button>
             </section>
 
             <section class="modal-section tos-controls">
                 <div class="control-group">
                     <strong>Análisis:</strong>
-                    <button type="button" class="btn-control" data-action="analizarClustersToS">
-                        <i class="fas fa-project-diagram"></i> Detectar Clusters
-                    </button>
+                                <button type="button" class="btn futurista" data-action="analizarClustersToS">
+            <i class="fas fa-project-diagram"></i> Detectar Clusters
+            </button>
                 </div>
                 <div class="control-group">
                     <strong>Visualización:</strong>
-                    <button type="button" class="btn-control" data-action="resetCamera">
-                        <i class="fas fa-sync"></i> Centrar Vista
-                    </button>
-                    <button type="button" class="btn-control" data-action="togglePhysics">
-                        <i class="fas fa-atom"></i> Activar/Desactivar Física
-                    </button>
+                                    <button type="button" class="btn futurista azul-claro" data-action="resetCamera">
+                <i class="fas fa-sync"></i> Centrar Vista
+                </button>
+                    <button type="button" class="btn degradado morado-rosado" data-action="togglePhysics">
+  <i class="fas fa-atom"></i> Activar/Desactivar Física
+</button>
                 </div>
                 <div id="tosStats" class="tos-stats-display"></div>
             </section>
@@ -1544,6 +1662,15 @@
         </div>
         <footer class="modal-footer">
             <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
+            <button type="button" class="btn secondary" data-action="guardarProgresoToS">
+                <i class="fas fa-save"></i> Guardar
+            </button>
+            <button type="button" class="btn primary" data-action="imprimirToS">
+                <i class="fas fa-file-pdf"></i> PDF
+            </button>
+            <button type="button" class="btn success" data-action="Tabulada">
+                <i class="fas fa-arrow-right"></i> Siguiente
+            </button>
             <button type="button" class="btn primary" data-action="exportarToSJson">
                 <i class="fas fa-download"></i> Exportar Grafo (JSON)
             </button>
@@ -1564,9 +1691,9 @@
             <div class="modal-column-form">
                 <form id="form-patentes" data-action="buscarPatentes">
                     <section class="modal-section">
-                        <button type="button" class="btn" style="background: linear-gradient(135deg, #6f42c1, #28a745); color: white; width: 100%;" data-action="autollenarPatentes">
-                            <i class="fas fa-magic"></i> Autollenar Criterios de Búsqueda
-                        </button>
+                        <button type="button" class="btn gradient" data-action="autollenarPatentes">
+    <i class="fas fa-magic"></i> Autollenar Criterios de Búsqueda
+</button>
                     </section>
                     
                     <section class="modal-section">
@@ -1590,9 +1717,9 @@
                                 <input type="number" id="patentYearTo" value="2024">
                            </label>
                         </div>
-                        <button type="submit" class="btn primary" style="width: 100%; margin-top: 10px;">
-                            <i class="fas fa-search"></i> Buscar Patentes
-                        </button>
+                        <button type="submit" class="btn primary" style="margin-top: 10px;" data-action="buscarPatentes">
+    <i class="fas fa-search"></i> Buscar Patentes
+</button>
                     </section>
                 </form>
 
@@ -1625,14 +1752,28 @@
             </div>
         </div>
         <footer class="modal-footer">
-            <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
-            <button type="button" class="btn secondary" id="btnExportarCSV" data-action="exportarPatentesCSV" disabled title="La exportación requiere importación directa de datos">
-            <button data-modal-close>Cerrar</button>
-                <i class="fas fa-file-csv"></i> Exportar CSV
-            </button>
-            <button type="button" class="btn primary" id="btnExportarJSON" data-action="exportarPatentesJSON" disabled title="La exportación requiere importación directa de datos">
-                <i class="fas fa-file-code"></i> Exportar JSON
-            </button>
+    <!-- Botón cerrar -->
+    <button type="button" class="btn secondary" data-modal-close>
+        Cerrar
+    </button>
+
+    <!-- Botón exportar CSV -->
+    <button type="button" class="btn secondary" id="btnExportarCSV"
+        data-action="exportarPatentesCSV"
+        disabled
+        title="La exportación requiere importación directa de datos">
+        <i class="fas fa-file-csv"></i> Exportar CSV
+    </button>
+
+    <!-- Botón exportar JSON -->
+    <button type="button" class="btn primary" id="btnExportarJSON"
+        data-action="exportarPatentesJSON"
+        disabled
+        title="La exportación requiere importación directa de datos">
+        <i class="fas fa-file-code"></i> Exportar JSON
+    </button>
+</footer>
+
         </footer>
     </div>
 </div>
@@ -1651,9 +1792,10 @@
             <div class="modal-column-form">
                 <section class="madurez-section">
                     <h3><i class="fas fa-tasks"></i> 1. Evaluación de Madurez de Procesos</h3>
-                    <button type="button" class="btn primary" style="width:100%; margin-bottom: 15px;" data-action="autollenarLineaMadurez">
-                        <i class="fas fa-magic"></i> Importar Procesos del Mapa Estratégico
-                    </button>
+                   <button type="button" class="btn btn-verde-azul" data-action="autollenarLineaMadurez" style="width:100%; margin-bottom: 15px;">
+  <i class="fas fa-magic"></i> Importar Procesos del Mapa Estratégico
+</button>
+
                     <div id="tabla-madurez-container" class="tabla-madurez-container">
                         <p class="madurez-placeholder">Importe los procesos para comenzar la evaluación.</p>
                     </div>
@@ -1686,6 +1828,9 @@
             <button type="button" class="btn primary" data-action="exportarMadurezPDF">
                 <i class="fas fa-file-pdf"></i> Exportar Diagnóstico PDF
             </button>
+            <button type="button" class="btn success" data-action="CalificacionFinal">
+        <i class="fas fa-arrow-right"></i> Siguiente
+      </button>
         </footer>
     </div>
 </div>
@@ -1703,9 +1848,10 @@
             <div class="modal-column-form">
                 <section class="aporte-section">
                     <h3><i class="fas fa-th"></i> 1. Matriz de Calificación</h3>
-                    <button type="button" class="btn primary" style="width:100%; margin-bottom: 15px;" data-action="autollenarMatrizAporte">
-                        <i class="fas fa-magic"></i> Generar Matriz desde Pasos Anteriores
-                    </button>
+                  <button type="button" class="btn btn-morado-rosado" data-action="autollenarMatrizAporte" style="width:100%; margin-bottom: 15px;">
+  <i class="fas fa-magic"></i> Generar Matriz desde Pasos Anteriores
+</button>
+
                     <div id="matriz-aporte-container" class="matriz-aporte-container">
                         <p class="aporte-placeholder">La matriz de aporte se generará aquí.</p>
                     </div>
@@ -1736,6 +1882,9 @@
             <button type="button" class="btn primary" data-action="exportarAportePDF">
                 <i class="fas fa-file-pdf"></i> Exportar Análisis PDF
             </button>
+            <button type="button" class="btn success" data-action="LineaMadurez">
+        <i class="fas fa-arrow-right"></i> Siguiente
+      </button>
         </footer>
     </div>
 </div>
@@ -1800,8 +1949,11 @@
         <i class="fas fa-undo"></i> Restablecer
       </button>
       <button type="button" class="btn primary" id="btnGuardarPonderacion" data-action="guardarPonderacion">
-        <i class="fas fa-save"></i> Guardar Ponderación
-      </button>
+        <i class="fas fa-save"></i> Guardar 
+      </button>          
+        <button type="button" class="btn primary" data-action="continuarEcuacionBusqueda">
+          Siguiente <i class="fas fa-arrow-right"></i>
+        </button>    
     </footer>
   </div>
 </div>
@@ -1821,9 +1973,10 @@
                 <h3><i class="fas fa-cogs"></i> 1. Evaluación de Procesos</h3>
                 <section class="calificacion-section">
                     <h4><i class="fas fa-file-import"></i> Autollenado de Datos Clave</h4>
-                    <button type="button" class="btn primary" style="width:100%;" data-action="autollenarCalificacionFinal">
-                        <i class="fas fa-magic"></i> Importar y Consolidar Datos
-                    </button>
+                    <button type="button" class="btn btn-amarillo-naranja" data-action="autollenarCalificacionFinal" style="width:100%;">
+  <i class="fas fa-magic"></i> Importar y Consolidar Datos
+</button>
+
                 </section>
                 <section class="calificacion-section">
                     <h4><i class="fas fa-tasks"></i> Procesos a Evaluar</h4>
@@ -1874,6 +2027,9 @@
         </div>
         <footer class="modal-footer">
             <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
+            <button type="button" class="btn primary" id="btnGuardarCalificacion" data-action="guardarCalificacion">
+        <i class="fas fa-save"></i> Guardar 
+      </button>  
             <button type="button" class="btn primary" data-action="generarReporteCompleto">
                 <i class="fas fa-file-pdf"></i> Generar Reporte Estratégico Final
             </button>
@@ -1897,18 +2053,22 @@
                     <label>Término o Ecuación de Búsqueda
                         <textarea id="produccion-query" rows="3"></textarea>
                     </label>
-                    <button type="button" class="btn secondary" data-action="autollenarProduccion" style="width:100%; margin: 5px 0;">
+                    <!-- Botón reutilizando el degradado morado-rosado -->
+                        <button type="button" class="btn degradado morado-rosado full-width" data-action="autollenarProduccion">
                         <i class="fas fa-sync-alt"></i> Usar Ecuación Avanzada
-                    </button>
+                        </button>
+
                     <label>Rango de Años
                         <div class="grid-2-col">
                             <input type="number" id="produccion-year-from" value="2020">
                             <input type="number" id="produccion-year-to" value="2024">
                         </div>
                     </label>
-                    <button type="button" class="btn primary" data-action="analizarProduccion" style="width:100%; margin-top: 10px;">
-                        <i class="fas fa-play"></i> Analizar Producción
-                    </button>
+                    <!-- Botón Analizar Producción (morado-rosado) -->
+                            <button type="button" class="btn degradado morado-rosado" data-action="analizarProduccion" style="width:100%; margin-top:10px;">
+                            <i class="fas fa-play"></i> Analizar Producción
+                            </button>
+
                 </section>
                 <section class="produccion-section">
                     <h3><i class="fas fa-table"></i> 2. Tabla de Resultados</h3>
@@ -1931,11 +2091,14 @@
             </div>
         </div>
         <footer class="modal-footer">
-            <button type="button" class="btn secondary" data-modal-close>Cancelar</button>
+            <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
              <button type="button" class="btn primary" data-action="exportarProduccionPDF">
-                    <i class="fas fa-file-pdf"></i> Exportar a PDF
+                    <i class="fas fa-file-pdf"></i> PDF
                 </button>
-                <button type="button" class="btn success" data-action="Tos">
+                <button type="button" class="btn primary" id="btnGuardarProduccion" data-action="guardarProduccion">
+        <i class="fas fa-save"></i> Guardar 
+      </button> 
+                <button type="button" class="btn success" data-action="ToS">
                     <i class="fas fa-arrow-right"></i> Siguiente
                 </button>
         </footer>
@@ -1971,11 +2134,13 @@
             </div>
         </div>
         <footer class="modal-footer">
-            <button type="button" class="btn secondary" data-modal-close>Cancelar</button>
-            <button type="button" class="btn primary" data-action="exportarProspectivaPDF">
-            <button data-modal-close>Cerrar</button>
-                <i class="fas fa-file-pdf"></i> Exportar Análisis PDF
+            <button type="button" class="btn secondary" data-modal-close>Cerrar</button>
+            <button type="button" class="btn primary" data-action="exportarProspectivaPDF">            
+                <i class="fas fa-file-pdf"></i> PDF
             </button>
+            <button type="button" class="btn primary" id="btnGuardarTendencias" data-action="guardarTendencias">
+        <i class="fas fa-save"></i> Guardar 
+      </button> 
             <button type="button" class="btn success" data-action="vigilanciatecnologica">
         <i class="fas fa-arrow-right"></i> Siguiente
       </button>

@@ -1,4 +1,3 @@
-
 // ========= VARIABLES GLOBALES =========
 let procesosSeleccionados = [];
 let datosProcesos = {};
@@ -21,7 +20,7 @@ function abrirModalCalificacion() {
 // ----------------- Autollenado Inteligente Integral -----------------
 function autollenarCalificacionFinal() {
     const dataPonderacion = JSON.parse(localStorage.getItem('ponderacionObjetivos'));
-    const dataVester = JSON.parse(localStorage.getItem('vester_analysis')); // Asumiendo que Vester guarda aquí
+    const dataVester = JSON.parse(localStorage.getItem('vester_data')); 
     const dataMapa = JSON.parse(localStorage.getItem('mapaEstrategico'));
 
     if (!dataPonderacion || !dataVester || !dataMapa) {
@@ -207,22 +206,151 @@ function generarRecomendacionesFinales(correlacion) {
 
 // ----------------- Exportación -----------------
 async function generarReporteCompleto() {
-    alert("Función de reporte final en desarrollo.");
-    // Aquí iría la lógica avanzada para crear un PDF que consolide
-    // los gráficos y análisis de este dashboard.
+    const { jsPDF } = window.jspdf;
+    if (!jsPDF || !window.html2canvas) {
+        alert("Las librerías para generar PDF no están cargadas.");
+        return;
+    }
+
+    const ui = {
+        notify: function (message, type = 'info') {
+            console.log(`[${type.toUpperCase()}] ${message}`);
+            const notification = document.createElement('div');
+            notification.className = `arbol-notification ${type}`;
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.right = '20px';
+            notification.style.zIndex = '10000';
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 4500);
+        }
+    };
+
+    ui.notify("Iniciando generación del Reporte Estratégico Final...", "info");
+
+    const reportContainer = document.createElement('div');
+    reportContainer.id = "reporte-final-container";
+    reportContainer.style.position = "absolute";
+    reportContainer.style.left = "-9999px"; // Ocultar fuera de la pantalla
+    reportContainer.style.width = "800px";
+    reportContainer.style.padding = "20px";
+    reportContainer.style.backgroundColor = "#ffffff";
+    reportContainer.style.fontFamily = "Arial, sans-serif";
+    reportContainer.style.color = "#000";
+    document.body.appendChild(reportContainer);
+
+    let reportHTML = "<h1>Reporte Estratégico Final</h1>";
+    reportHTML += `<p>Fecha de generación: ${new Date().toLocaleString()}</p>`;
+
+    const SECCIONES_REPORTE = {
+        "Selección de Publicaciones": "publicacionesSeleccionadas",
+        "Árbol de Problemas": "arbol-problemas",
+        "Árbol de Objetivos": "arbolObjetivos",
+        "Ponderación de Objetivos": "ponderacionObjetivos",
+        "Ecuación de Búsqueda": "ecuacionBusquedaState",
+        "Tendencias y Prospectiva": "tendencias",
+        "Vigilancia Tecnológica": "vigilanciaTecnologica",
+        "Producción Científica": "produccionCientifica",
+        "Tree of Science (ToS)": "ToS_data",
+        "Datos Tabulados": "tabulada_data",
+        "Metodología": "metodologia",
+        "Diagrama PRISMA": "prisma_data",
+        "Tabla de Ideación": "ideacion",
+        "Matriz de Vester": "vester_data",
+        "Mapa Estratégico": "mapaEstrategico",
+        "Aporte Estratégico": "aporte_data",
+        "Línea de Madurez": "madurez_data",
+        "Calificación Final": "calificacionFinal",
+        "Bitácora": "bitacora_data",
+        "Análisis de Colaboración": "colaboracion_data",
+        "Análisis de Patentes": "patentes_data",
+        "Análisis de Entidades": "entidades_data",
+        "Análisis de Journals": "journal_data"
+    };
+
+    for (const [titulo, clave] of Object.entries(SECCIONES_REPORTE)) {
+        const datosJSON = localStorage.getItem(clave);
+        reportHTML += `<div class="report-section" style="margin-top: 25px; border-top: 1px solid #ccc; padding-top: 15px; page-break-inside: avoid;">`;
+        reportHTML += `<h2 style="font-size: 1.5em; color: #0026be;">${titulo}</h2>`;
+
+        if (datosJSON) {
+            try {
+                const datos = JSON.parse(datosJSON);
+                reportHTML += "<pre style='white-space: pre-wrap; word-wrap: break-word; background-color: #f4f4f4; padding: 10px; border-radius: 5px;'>"
+                reportHTML += `<code>${JSON.stringify(datos, null, 2)}</code>`;
+                reportHTML += "</pre>";
+            } catch (e) {
+                reportHTML += "<p>Error al procesar los datos de esta sección.</p>";
+            }
+        } else {
+            reportHTML += "<p>No se encontraron datos para esta sección.</p>";
+        }
+        reportHTML += `</div>`;
+    }
+
+    reportContainer.innerHTML = reportHTML;
+
+    try {
+        ui.notify("Generando PDF... Este proceso puede tardar.", "info");
+        const canvas = await html2canvas(reportContainer, {
+            scale: 2,
+            useCORS: true,
+            windowWidth: reportContainer.scrollWidth,
+            windowHeight: reportContainer.scrollHeight
+        });
+
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF({
+            orientation: 'p',
+            unit: 'px',
+            format: 'a4'
+        });
+
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const imgWidth = canvas.width;
+        const imgHeight = canvas.height;
+        const ratio = imgWidth / pdfWidth;
+        const scaledImgHeight = imgHeight / ratio;
+
+        let heightLeft = scaledImgHeight;
+        let position = 0;
+
+        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, scaledImgHeight);
+        heightLeft -= pdfHeight;
+
+        while (heightLeft > 0) {
+            position -= pdfHeight;
+            pdf.addPage();
+            pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, scaledImgHeight);
+            heightLeft -= pdfHeight;
+        }
+
+        pdf.save('Reporte_Estrategico_Final.pdf');
+        ui.notify("¡Reporte PDF generado con éxito!", "success");
+
+    } catch (error) {
+        console.error("Error al generar el PDF:", error);
+        ui.notify("Ocurrió un error generando el PDF. Revise la consola.", "error");
+    } finally {
+        document.body.removeChild(reportContainer);
+    }
 }
+
 
 function guardarProgresoCalificacionFinal() {
-    // Tu lógica para guardar los datos de la calificación final
-    console.log("Guardando progreso de calificación final...");
-
-    // Ejemplo de implementación:
-    const formData = new FormData(document.getElementById('form-ideacion'));
-    const datos = Object.fromEntries(formData.entries());
-    localStorage.setItem('calificacionFinal', JSON.stringify(datos));
-
-    return true;
+    // Corregido para guardar los datos correctos.
+    if (typeof datosProcesosFinal !== 'undefined' && Object.keys(datosProcesosFinal).length > 0) {
+        localStorage.setItem('calificacionFinal', JSON.stringify(datosProcesosFinal));
+        console.log("Guardando progreso de calificación final...");
+        return true;
+    }
+    console.warn("No hay datos de calificación final para guardar.");
+    return false;
 }
 
-console.log("✅ main.js cargado - guardarProgresoCalificacionFinal definida:", 
-            typeof guardarProgresoCalificacionFinal === 'function');
+// Exponer la función al scope global si no está ya
+window.generarReporteCompleto = generarReporteCompleto;
+
+console.log("✅ calificacionfinal.js cargado y actualizado.");

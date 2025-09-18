@@ -1,0 +1,575 @@
+.modal-footer {
+    display: flex;
+    justify-content: flex-end; /* manda los botones a la derecha */
+    align-items: center;
+    gap: 10px; /* espacio entre botones */
+    padding: 15px;
+    background-color: #1a233b; /* mismo estilo que los botones */
+    border-top: 1px solid #4a6fa5;
+  }
+
+  .btn-custom {
+    background-color: #1a233b;
+    border: 1px solid #4a6fa5;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-family: 'Arial', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 10px 20px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(74, 111, 165, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  .btn-custom:hover {
+    background-color: #24345a;
+    transform: scale(1.05);
+  }
+
+
+
+   .modal-footer {
+    display: flex;
+    justify-content: space-between; /* Cerrar a la izquierda, resto a la derecha */
+    align-items: center;
+    padding: 15px;
+    background-color: #1a233b;
+    border-top: 1px solid #4a6fa5;
+  }
+
+  .footer-actions-right {
+    display: flex;
+    gap: 10px; /* espacio uniforme entre botones */
+  }
+
+  .btn-custom {
+    background-color: #1a233b;
+    border: 1px solid #4a6fa5;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-family: 'Arial', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 10px 20px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(74, 111, 165, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  .btn-custom:hover {
+    background-color: #24345a;
+    transform: scale(1.05);
+  }
+
+
+  /* Footer general para todos los modals */
+.modal-footer {
+  display: flex;
+  justify-content: space-between; /* izquierda/derecha */
+  align-items: center;
+  padding: 15px;
+  background-color: #1a233b;
+  border-top: 1px solid #4a6fa5;
+}
+
+/* Contenedor de botones de la derecha */
+.footer-actions-right {
+  display: flex;
+  gap: 10px; /* espacio uniforme entre botones */
+}
+
+/* Estilos base de todos los botones */
+.btn-custom {
+  background-color: #1a233b;
+  border: 1px solid #4a6fa5;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-family: 'Arial', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 20px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(74, 111, 165, 0.5);
+  transition: all 0.3s ease;
+}
+
+/* Hover general */
+.btn-custom:hover {
+  background-color: #24345a;
+  transform: scale(1.05);
+}
+
+
+/* Estilos base para todos los modales */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Botones generales */
+.modal-footer .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border: none;
+}
+
+/* Botón secundario (gris) */
+.modal-footer .btn.secondary {
+    background-color: #f0f0f0;
+    color: #333;
+}
+.modal-footer .btn.secondary:hover {
+    background-color: #d9d9d9;
+}
+
+/* Botón primario (azul) */
+.modal-footer .btn.primary {
+    background-color: #007bff;
+    color: #fff;
+}
+.modal-footer .btn.primary:hover {
+    background-color: #0056b3;
+}
+
+/* Botón de éxito (verde) */
+.modal-footer .btn.success {
+    background-color: #28a745;
+    color: #fff;
+}
+.modal-footer .btn.success:hover {
+    background-color: #1e7e34;
+}
+
+/* Íconos */
+.modal-footer .btn i {
+    font-size: 14px;
+}
+
+
+/* Estilo Futurista Sobrio y Reutilizable */
+.btn.futurista {
+  background: linear-gradient(135deg, #1f2937, #374151); /* gris oscuro degradado */
+  border: 1px solid #4b5563;  /* borde gris metálico */
+  color: #e5e7eb;             /* texto gris claro */
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.25s ease;
+}
+
+/* Hover: cambio sutil */
+.btn.futurista:hover {
+  background: linear-gradient(135deg, #374151, #1f2937);
+  border-color: #6b7280;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Active: efecto presión */
+.btn.futurista:active {
+  transform: translateY(0);
+  background: #111827;
+  border-color: #4b5563;
+}
+
+
+
+/* Botón con degradado elegante */
+.btn.degradado {
+  background: linear-gradient(135deg, #28a745, #17a2b8); /* verde → aqua */
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* espacio entre icono y texto */
+  transition: all 0.3s ease;
+}
+
+/* Hover: más contraste y un pequeño movimiento */
+.btn.degradado:hover {
+  background: linear-gradient(135deg, #17a2b8, #28a745); /* invierte colores */
+  transform: translateY(-2px);
+}
+
+/* Active: efecto de presión */
+.btn.degradado:active {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+
+
+
+/* Hereda el estilo base del degradado */
+.btn.degradado {
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Variante azul → morado */
+.btn.degradado.azul-morado {
+  background: linear-gradient(135deg, #007bff, #6610f2);
+}
+
+.btn.degradado.azul-morado:hover {
+  background: linear-gradient(135deg, #6610f2, #007bff);
+  transform: translateY(-2px);
+}
+
+.btn.degradado.azul-morado:active {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+
+/* Base (ya definida antes) */
+.btn.degradado {
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Variante verde sólido */
+.btn.degradado.verde {
+  background: #28a745;
+}
+
+.btn.degradado.verde:hover {
+  background: #218838;  /* un poco más oscuro */
+  transform: translateY(-2px);
+}
+
+.btn.degradado.verde:active {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+
+/* Botón Futurista Sobrio */
+.btn.futurista {
+  background: linear-gradient(135deg, #1f2937, #374151); /* gris oscuro */
+  border: 1px solid #4b5563;   /* borde metálico gris */
+  color: #e5e7eb;              /* texto gris claro */
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+.btn.futurista:hover {
+  background: linear-gradient(135deg, #374151, #1f2937);
+  border-color: #6b7280;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Active */
+.btn.futurista:active {
+  transform: translateY(0);
+  background: #111827;
+  border-color: #4b5563;
+}
+
+
+
+/* Variante Azul Claro */
+.btn.futurista.azul-claro {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa); /* azul → celeste */
+  border: 1px solid #2563eb;
+  color: #fff;
+}
+
+.btn.futurista.azul-claro:hover {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.btn.futurista.azul-claro:active {
+  transform: translateY(0);
+  background: #1e3a8a;
+}
+
+
+
+/* Base ya definida antes */
+.btn.degradado {
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Variante morado → rosado */
+.btn.degradado.morado-rosado {
+  background: linear-gradient(135deg, #4f1b9b, #ec407a);
+}
+
+.btn.degradado.morado-rosado:hover {
+  background: linear-gradient(135deg, #ec407a, #4f1b9b);
+  transform: translateY(-2px);
+}
+
+.btn.degradado.morado-rosado:active {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+
+/* Sobrio (gris elegante, sin brillos) */
+.btn-sobrio {
+  background: #495057;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.btn-sobrio:hover {
+  background: #343a40;
+}
+
+/* Azul claro */
+.btn-azul-claro {
+  background: #5bc0de;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.btn-azul-claro:hover {
+  background: #31b0d5;
+}
+
+/* Degradado morado-rosado */
+.btn-morado-rosado {
+  background: linear-gradient(135deg, #4f1b9b, #ec407a);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+.btn-morado-rosado:hover {
+  opacity: 0.9;
+}
+
+
+/* Degradado verde-azul */
+.btn-verde-azul {
+  background: linear-gradient(135deg, #28a745, #17a2b8);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  width: 100%;
+}
+.btn-verde-azul:hover {
+  opacity: 0.9;
+}
+
+
+/* Degradado amarillo-naranja */
+.btn-amarillo-naranja {
+  background: linear-gradient(135deg, #ffc107, #fd7e14);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+  width: 100%;
+}
+.btn-amarillo-naranja:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+.btn-amarillo-naranja:active {
+  transform: translateY(0);
+  opacity: 0.85;
+}
+
+/* Botones de navegación tipo tabs */
+.mapa-nav-btn {
+  background: #001d90;
+  border: 1px solid #001d90;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+  font-size: 14px;
+  color: #ffffff;
+  transition: background 0.3s ease;
+}
+
+.mapa-nav-btn:hover {
+  background: #001d90;
+}
+
+.mapa-nav-btn.active {
+  background: #007bff;
+  color: rgb(255, 255, 255);
+  border-color: #007bff;
+}
+
+/* --- Utilities --- */
+.full-width { width: 100%; box-sizing: border-box; }
+.mb-5 { margin: 5px 0; }
+
+/* --- Base degradado (reutilizable) --- */
+.btn.degradado {
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+/* Variante morado → rosado */
+.btn.degradado.morado-rosado {
+  background: linear-gradient(135deg, #4f1b9b, #ec407a);
+}
+.btn.degradado.morado-rosado:hover { transform: translateY(-2px); opacity: .95; }
+.btn.degradado.morado-rosado:active { transform: translateY(0); opacity: .9; }
+
+/* --- Base sobrio futurista --- */
+.btn.futurista {
+  background: linear-gradient(135deg, #1f2937, #374151);
+  border: 1px solid #4b5563;
+  color: #e5e7eb;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease;
+}
+
+/* Variante azul claro sobre sobrio (acción primaria) */
+.btn.futurista.azul-claro {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  border-color: #2563eb;
+  color: #fff;
+}
+.btn.futurista.azul-claro:hover { transform: translateY(-2px); border-color:#1d4ed8; }
+.btn.futurista.azul-claro:active { transform: translateY(0); opacity:.92; }
+
+/* Botón base */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Botón principal */
+.btn.primary {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background-color: #0056b3;
+}
+
+/* Botón secundario */
+.btn.secondary {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.btn.secondary:hover {
+    background-color: #565e64;
+}
+
+/* Botón con gradiente especial (solo este caso) */
+.btn.gradient {
+    background: linear-gradient(135deg, #6f42c1, #28a745);
+    color: white;
+}
+
+.btn.gradient:hover {
+    filter: brightness(0.9);
+}

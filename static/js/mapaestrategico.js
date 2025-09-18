@@ -165,17 +165,12 @@ async function exportarHojaDeRutaPDF() {
     doc.save('hoja-de-ruta-estrategica.pdf');
 }
 
-function guardarProgresoMapaEstrategico() {
-    // Tu lógica para guardar los datos del mapa estratégico
-    console.log("Guardando progreso de mapa estratégico...");
-
-    // Ejemplo de implementación:
-    const formData = new FormData(document.getElementById('form-ideacion'));
-    const datos = Object.fromEntries(formData.entries());
-    localStorage.setItem('mapaEstrategico', JSON.stringify(datos));
-
-    return true;
+function aportestrategico() {
+    guardarDatosMapa();
+    cerrarModal();
+    abrirModalAporte();
 }
 
-console.log("✅ main.js cargado - guardarProgresoMapaEstrategico definida:", 
-            typeof guardarProgresoMapaEstrategico === 'function');
+window.aportestrategico = aportestrategico;
+window.guardarDatosMapa = guardarDatosMapa;
+window.exportarHojaDeRutaPDF = exportarHojaDeRutaPDF;

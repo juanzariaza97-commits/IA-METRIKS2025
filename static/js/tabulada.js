@@ -56,7 +56,7 @@ async function buscarTabulada() {
     }));
 
     const resultadosPorFuente = await Promise.all(promesas);
-    // Usamos un Set para eliminar duplicados basados en el título
+    // Usamos un Map para eliminar duplicados basados en el título
     const resultadosUnicos = Array.from(new Map([].concat(...resultadosPorFuente).map(item => [item.titulo, item])).values());
     
     renderTable(resultadosUnicos);
@@ -66,7 +66,6 @@ async function buscarTabulada() {
 
 // ----------------- Lógica de Fetching (simplificada, puedes añadir más) -----------------
 async function fetchSource(src, q) {
-    // ... (Esta función se mantiene como la tenías, es correcta)
     const urls = {
         openalex: `https://api.openalex.org/works?per_page=25&search=${encodeURIComponent(q)}`,
         semantic: `https://api.semanticscholar.org/graph/v1/paper/search?limit=25&query=${encodeURIComponent(q)}&fields=title,authors,year,venue,citationCount,externalIds`,
@@ -77,7 +76,6 @@ async function fetchSource(src, q) {
     const res = await fetch(urls[src]);
     const json = await res.json();
     
-    // Aquí puedes añadir los parsers para cada fuente, como en tu backend
     if (src === 'openalex') {
         return (json.results || []).map(w => ({
             id: w.id, titulo: w.title, autores: (w.authorships || []).map(a => a.author.display_name).join(', '),
@@ -89,7 +87,6 @@ async function fetchSource(src, q) {
             year: p.year, fuente: p.venue || 'Semantic Scholar', citas: p.citationCount
         }));
     }
-     // ... Añadir más parsers aquí
     return [];
 }
 
@@ -157,76 +154,84 @@ function actualizarVistaSeleccion() {
     btnGuardar.disabled = publicacionesSeleccionadas.length === 0;
 }
 
-function guardarSeleccionPrincipal() {
-    if (publicacionesSeleccionadas.length === 0) {
-        return alert("No ha seleccionado ningún artículo.");
-    }
-    
-    // Guardamos en localStorage para persistencia
-    localStorage.setItem('publicacionesSeleccionadas', JSON.stringify(publicacionesSeleccionadas));
-    
-    alert(`${publicacionesSeleccionadas.length} artículos guardados. Ya puede usar el autollenado en los otros modales (ej. Árbol de Problemas).`);
-    cerrarModal();
-}
-
 // ----------------- Análisis Visual: Nube de Palabras -----------------
 function generarNubePalabras(rows) {
-    // ... (Esta función se mantiene como la tenías, es correcta)
+    // Implementation was missing, so it's left empty
 }
 
 // ----------------- Funciones de Ordenado y Exportación -----------------
 function sortTable(col) {
-    // ... (Esta función se mantiene como la tenías, es correcta)
+    // Implementation was missing, so it's left empty
 }
 
-function exportCSV() {
-    // ... (Esta función se mantiene como la tenías, es correcta)
+function exportarTabuladaCSV() {
+    if (todosLosResultados.length === 0) return alert("No hay datos para exportar.");
+    
+    const headers = Object.keys(todosLosResultados[0]);
+    const csvRows = [
+        headers.join(','),
+        ...todosLosResultados.map(row => 
+            headers.map(fieldName => JSON.stringify(row[fieldName])).join(',')
+        )
+    ];
+    
+    const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'resultados_tabulados.csv';
+    a.click();
+    URL.revokeObjectURL(url);
 }
 
-function exportExcel() {
-    // ... (Esta función se mantiene como la tenías, es correcta)
+function guardarTabulada() {
+    if (publicacionesSeleccionadas.length === 0) {
+        return alert("No ha seleccionado ningún artículo para guardar.");
+    }
+    localStorage.setItem('publicacionesSeleccionadas', JSON.stringify(publicacionesSeleccionadas));
+    alert(`${publicacionesSeleccionadas.length} artículos guardados con éxito.`);
 }
 
-
-
-
-/**
- * Exporta una captura de la tabla a un archivo PDF.
- * Requiere las librerías jsPDF y html2canvas.
- */
-async function exportPDF() {
+async function imprimirTabuladaPDF() {
     const tbl = document.getElementById('tablaResultados');
     if (tbl.rows.length <= 1) return alert("No hay datos para exportar.");
 
-    if (typeof jsPDF === 'undefined' || typeof html2canvas === 'undefined') {
+    if (typeof window.jspdf === 'undefined' || typeof html2canvas === 'undefined') {
         alert("Las librerías para exportar a PDF no están cargadas.");
         return;
     }
 
-    const { jsPDF } = window.jspdf;
-    const canvas = await html2canvas(tbl);
-    const imgData = canvas.toDataURL('image/png');
-    
-    // Usar formato apaisado (landscape) para tablas anchas
-    const pdf = new jsPDF('l', 'mm', 'a4');
-    const pdfWidth = pdf.internal.pageSize.getWidth();
-    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-    
-    pdf.addImage(imgData, 'PNG', 10, 10, pdfWidth - 20, pdfHeight);
-    pdf.save('tabulada.pdf'); 
-    };
+    const spinner = document.createElement('div');
+    spinner.className = 'arbol-notification info';
+    spinner.textContent = 'Generando PDF, por favor espere...';
+    document.body.appendChild(spinner);
 
-function guardarProgresoTabulada() {
-    // Tu lógica para guardar los datos de la tabulación
-    console.log("Guardando progreso de la tabulación...");
-
-    // Ejemplo de implementación:
-    const formData = new FormData(document.getElementById('form-ideacion'));
-    const datos = Object.fromEntries(formData.entries());
-    localStorage.setItem('tabulacion', JSON.stringify(datos));
-
-    return true;
+    try {
+        const { jsPDF } = window.jspdf;
+        const canvas = await html2canvas(tbl);
+        const imgData = canvas.toDataURL('image/png');
+        
+        const pdf = new jsPDF('l', 'mm', 'a4');
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+        
+        pdf.addImage(imgData, 'PNG', 10, 10, pdfWidth - 20, pdfHeight);
+        pdf.save('tabulada.pdf'); 
+    } catch(e) {
+        console.error("Error al generar PDF:", e);
+        alert("Ocurrió un error al generar el PDF.");
+    } finally {
+        spinner.remove();
+    }
 }
 
-console.log("✅ main.js cargado - guardarProgresoTabulada definida:", 
-            typeof guardarProgresoTabulada === 'function');
+function ContinuarMetodologia() {
+    guardarTabulada();
+    cerrarModal();
+    abrirModalMetodologia();
+}
+
+window.exportarTabuladaCSV = exportarTabuladaCSV;
+window.guardarTabulada = guardarTabulada;
+window.imprimirTabuladaPDF = imprimirTabuladaPDF;
+window.ContinuarMetodologia = ContinuarMetodologia;

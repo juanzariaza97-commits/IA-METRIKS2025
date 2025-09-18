@@ -42,7 +42,7 @@ function autollenarVigilancia() {
     // --- Rellenar desde Ecuaciones de Búsqueda ---
     if (dataEcuacion && dataEcuacion.keywords && dataEcuacion.keywords.length > 0) {
         const primerGrupo = dataEcuacion.keywords[0];
-        const terminos = [primerGrupo.term, ...primerGrupo.syns.split(',')]
+        const terminos = [primerGrupo.term, ...primerGrupo.syns.split(', suitors')]
             .map(s => s.trim())
             .filter(Boolean);
 
@@ -162,23 +162,33 @@ function obtenerDatosGraficoFuentes() {
     return { labels, data };
 }
 
+// ----------------- FUNCIONES DE BOTONES -----------------
 
-// ----------------- GUARDAR Y GENERAR PDF (Tu función original, mejorada) -----------------
-async function guardarVigilancia() {
+function guardarVigilancia() {
+    const form = document.getElementById('form-vigilancia');
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    data.fuentes = Array.from(document.querySelectorAll('#fuentes-vigilancia-grid input:checked')).map(cb => cb.value);
+    localStorage.setItem('vigilanciaTecnologica', JSON.stringify(data));
+    alert('Progreso de Vigilancia Tecnológica guardado con éxito.');
+    console.log("Guardando progreso de vigilancia tecnológica...");
+}
+
+async function ExportarVigilancia() {
     const form = document.getElementById('form-vigilancia');
     if (!form.checkValidity()) {
-        return form.reportValidity();
+        form.reportValidity();
+        alert("Por favor, complete los campos obligatorios antes de exportar.");
+        return;
     }
 
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
     const formData = new FormData(form);
     
-    // Capturar datos y checkboxes
     const data = Object.fromEntries(formData);
     data.fuentes = Array.from(document.querySelectorAll('#fuentes-vigilancia-grid input:checked')).map(cb => cb.value);
 
-    // --- Contenido del PDF ---
     doc.setFontSize(18);
     doc.setTextColor(79, 27, 155);
     doc.text('FICHA DE VIGILANCIA TECNOLÓGICA', doc.internal.pageSize.getWidth() / 2, 22, { align: 'center' });
@@ -221,30 +231,26 @@ async function guardarVigilancia() {
     addLine('Pal. Clave (ES)', data.clave1_es);
     addLine('Pal. Clave (EN)', data.clave1_en);
 
-    // Añadir gráfico al PDF
-    if (graficoFuentes.canvas) {
+    if (graficoFuentes && graficoFuentes.canvas) {
         y += 5;
-        const canvasImg = graficoFuentes.canvas.toDataURL("image/png", 1.0);
-        doc.addImage(canvasImg, 'PNG', margin, y, 80, 80);
-        y += 90;
+        try {
+            const canvasImg = graficoFuentes.canvas.toDataURL("image/png", 1.0);
+            doc.addImage(canvasImg, 'PNG', margin, y, 80, 80);
+            y += 90;
+        } catch(e) {
+            console.error("Error adding chart to PDF", e);
+        }
     }
     
     doc.save(`vigilancia-tecnologica-${new Date().toISOString().split('T')[0]}.pdf`);
-
-    
 }
 
-function guardarProgresoVigilanciaTecnologica() {
-    // Tu lógica para guardar los datos de la vigilancia tecnológica
-    console.log("Guardando progreso de vigilancia tecnológica...");
-
-    // Ejemplo de implementación:
-    const formData = new FormData(document.getElementById('form-ideacion'));
-    const datos = Object.fromEntries(formData.entries());
-    localStorage.setItem('vigilanciaTecnologica', JSON.stringify(datos));
-
-    return true;
+function irProduccionCientifica() {
+    guardarVigilancia();
+    cerrarModal();
+    abrirModal('modal-produccion-cientifica');
 }
 
-console.log("✅ main.js cargado - guardarProgresoVigilanciaTecnologica definida:", 
-            typeof guardarProgresoVigilanciaTecnologica === 'function');
+window.guardarVigilancia = guardarVigilancia;
+window.ExportarVigilancia = ExportarVigilancia;
+window.irProduccionCientifica = irProduccionCientifica;

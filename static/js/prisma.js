@@ -100,12 +100,16 @@ function actualizarDiagramaPrisma() {
 
     const nodes = new vis.DataSet([
         { id: 'identification', level: 0, label: `Identificación\nRegistros totales: ${totalIdentified}` },
-        { id: 'duplicates', level: 1, label: `Duplicados eliminados\n(n = ${duplicates})`, shape: 'ellipse', color: { background: '#fff0f0', border: '#dc3545'} },
+        { id: 'duplicates', level: 1, label: `Duplicados eliminados\n(n = ${duplicates})`, shape: 'ellipse', color: { background: '#fff0f0', border: '#dc3545'}
+ },
         { id: 'screening', level: 1, label: `Cribado (Screening)\nRegistros a cribar: ${screened}` },
-        { id: 'excluded_screening', level: 2, label: `Excluidos en cribado\n(n = ${excludedScreening})`, shape: 'ellipse', color: { background: '#fff0f0', border: '#dc3545'} },
+        { id: 'excluded_screening', level: 2, label: `Excluidos en cribado\n(n = ${excludedScreening})`, shape: 'ellipse', color: { background: '#fff0f0', border: '#dc3545'}
+ },
         { id: 'eligibility', level: 2, label: `Elegibilidad\nReportes a evaluar: ${assessed}` },
-        { id: 'excluded_eligibility', level: 3, label: `Excluidos en elegibilidad\n(n = ${excludedEligibility})\n\n${reasonsText}`, shape: 'ellipse', color: { background: '#fff0f0', border: '#dc3545'} },
-        { id: 'included', level: 3, label: `Inclusión\nEstudios incluidos: ${included}`, color: { background: '#d4edda', border: '#28a745'} }
+        { id: 'excluded_eligibility', level: 3, label: `Excluidos en elegibilidad\n(n = ${excludedEligibility})\n\n${reasonsText}`, shape: 'ellipse', color: { background: '#fff0f0', border: '#dc3545'}
+ },
+        { id: 'included', level: 3, label: `Inclusión\nEstudios incluidos: ${included}`, color: { background: '#d4edda', border: '#28a745'}
+ }
     ]);
     
     const edges = new vis.DataSet([
@@ -156,3 +160,17 @@ async function exportarPrismaPDF() {
     pdf.addImage(imgData, 'PNG', 10, y_pos, imgWidth, imgHeight);
     pdf.save('diagrama-prisma.pdf');
 }
+
+function guardaryexportarPrismaPDF() {
+    guardarProgresoPrisma();
+    exportarPrismaPDF();
+}
+
+function tablaideacion() {
+    guardarProgresoPrisma();
+    cerrarModal();
+    abrirModalIdeacion();
+}
+
+window.guardaryexportarPrismaPDF = guardaryexportarPrismaPDF;
+window.tablaideacion = tablaideacion;

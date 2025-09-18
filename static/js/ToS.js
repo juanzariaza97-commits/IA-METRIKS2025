@@ -190,17 +190,70 @@ function exportarToSJson() {
     URL.revokeObjectURL(url);
 }
 
+// ----------------- FUNCIONES DE BOTONES -----------------
+
 function guardarProgresoToS() {
-    // Tu lógica para guardar los datos de la teoría de sistemas
-    console.log("Guardando progreso de teoría de sistemas...");
-
-    // Ejemplo de implementación:
-    const formData = new FormData(document.getElementById('form-ideacion'));
-    const datos = Object.fromEntries(formData.entries());
-    localStorage.setItem('teoriaDeSistemas', JSON.stringify(datos));
-
-    return true;
+    if (allNodes.length === 0) {
+        console.log("No hay datos del grafo para guardar.");
+        alert("No se ha generado ningún grafo para guardar.");
+        return;
+    }
+    const data = {
+        query: document.getElementById('tosQuery').value,
+        nodes: allNodes.get({ returnType: "Array" }),
+        edges: allEdges.get({ returnType: "Array" })
+    };
+    localStorage.setItem('tosData', JSON.stringify(data));
+    alert('Progreso del Árbol de la Ciencia (ToS) guardado con éxito.');
+    console.log("Guardando progreso de ToS...");
 }
 
-console.log("✅ main.js cargado - guardarProgresoToS definida:", 
-            typeof guardarProgresoToS === 'function');
+async function imprimirToS() {
+    const modalBody = document.querySelector('#modal-tos .modal-body');
+    if (!modalBody) {
+        alert("Error: No se encontró el contenido del modal para exportar.");
+        return;
+    }
+     if (typeof window.jspdf === 'undefined' || typeof html2canvas === 'undefined') {
+        alert('No se pueden generar PDFs. Faltan las librerías jsPDF o html2canvas.');
+        return;
+    }
+
+    const spinner = document.createElement('div');
+    spinner.className = 'arbol-notification info';
+    spinner.textContent = 'Generando PDF, por favor espere...';
+    document.body.appendChild(spinner);
+
+    try {
+        const { jsPDF } = window.jspdf;
+        const canvas = await html2canvas(modalBody, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' });
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF({ orientation: 'l', unit: 'px', format: 'a4' });
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const canvasWidth = canvas.width;
+        const canvasHeight = canvas.height;
+        const ratio = Math.min(pdfWidth / canvasWidth, pdfHeight / canvasHeight);
+        const scaledWidth = canvasWidth * ratio;
+        const scaledHeight = canvasHeight * ratio;
+        
+        pdf.addImage(imgData, 'PNG', 0, 0, scaledWidth, scaledHeight);
+        pdf.save('tree-of-science.pdf');
+    } catch (error) {
+        console.error("Error al generar el PDF de ToS:", error);
+        alert("Ocurrió un error al generar el PDF.");
+    } finally {
+        spinner.remove();
+    }
+}
+
+function Tabulada() {
+    guardarProgresoToS();
+    cerrarModal();
+    abrirModalTabulada();
+}
+
+window.guardarProgresoToS = guardarProgresoToS;
+window.imprimirToS = imprimirToS;
+window.Tabulada = Tabulada;
+window.exportarToSJson = exportarToSJson;

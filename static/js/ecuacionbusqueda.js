@@ -1,359 +1,377 @@
-/* ========================================================================
-   ECUACIÓN DE BÚSQUEDA (Refactorizado para Eficiencia y Robustez)
-   ======================================================================== */
+// =======================================================================
+// 1. EVENT LISTENERS Y CONFIGURACIÓN INICIAL
+// =======================================================================
 
-(function () {
-    "use strict";
-
-    // ====================================================================
-    // 1. ESTADO Y UTILIDADES
-    // ====================================================================
-
-    let eventController = null;
-
-    const $ = (sel, root = document) => root.querySelector(sel);
-    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-
-    const ui = {
-        notify: (message, type = 'info') => {
-            console.log(`[${type.toUpperCase()}] ${message}`);
-            const notification = document.createElement('div');
-            notification.className = `arbol-notification ${type}`;
-            notification.textContent = message;
-            document.body.appendChild(notification);
-            setTimeout(() => notification.remove(), 3500);
+document.addEventListener('DOMContentLoaded', () => {
+    // Cargar y aplicar el estado guardado cuando el modal de la ecuación de búsqueda se abre
+    document.addEventListener('modalOpened', (e) => {
+        if (e.detail.modalId === 'modal-ecuacion-busqueda') {
+            cargarProgresoEcuacionBusqueda();
         }
+    });
+});
+
+// =======================================================================
+// 2. CARGA Y GUARDADO DE PROGRESO
+// =======================================================================
+
+/**
+ * Carga el progreso guardado en localStorage y lo aplica a los campos del formulario de ecuación de búsqueda.
+ * Esto incluye los términos, operadores y el estado de los checkboxes de las fuentes.
+ */
+function cargarProgresoEcuacionBusqueda() {
+    const savedState = localStorage.getItem('ecuacionBusquedaState');
+    if (!savedState) {
+        console.log("No hay estado guardado para la ecuación de búsqueda.");
+        return;
+    }
+
+    try {
+        const state = JSON.parse(savedState);
+        const container = document.getElementById('ecuacion-busqueda-container');
+        if (!container) return;
+
+        // Limpiar el contenedor antes de cargar
+        container.innerHTML = '';
+
+        // Restaurar filas de términos
+        state.rows.forEach(rowData => {
+            const newRow = agregarFilaEcuacion(false); // No animar al cargar
+            const inputs = newRow.querySelectorAll('input[type="text"], select');
+            if (inputs.length === 2) {
+                inputs[0].value = rowData.term;
+                inputs[1].value = rowData.operator;
+            }
+        });
+
+        // Restaurar fuentes seleccionadas
+        const sourcesContainer = document.querySelector('.fuentes-checkboxes');
+        if (sourcesContainer && state.sources) {
+            state.sources.forEach(sourceValue => {
+                const checkbox = sourcesContainer.querySelector(`input[value="${sourceValue}"]`);
+                if (checkbox) {
+                    checkbox.checked = true;
+                }
+            });
+        }
+
+        console.log("Progreso de la ecuación de búsqueda cargado correctamente.");
+    } catch (error) {
+        console.error("Error al cargar el estado de la ecuación de búsqueda:", error);
+    }
+}
+
+/**
+ * Guarda el estado actual del formulario de la ecuación de búsqueda en localStorage.
+ * Esto incluye los términos, operadores y las fuentes seleccionadas.
+ */
+function guardarProgresoEcuacionBusqueda() {
+    const container = document.getElementById('ecuacion-busqueda-container');
+    if (!container) {
+        console.warn("Contenedor de ecuación de búsqueda no encontrado para guardar.");
+        return;
+    }
+
+    const rows = Array.from(container.querySelectorAll('.ecuacion-row')).map(row => {
+        const inputs = row.querySelectorAll('input[type="text"], select');
+        return {
+            term: inputs[0] ? inputs[0].value : '',
+            operator: inputs[1] ? inputs[1].value : 'AND'
+        };
+    });
+
+    const sourcesContainer = document.querySelector('.fuentes-checkboxes');
+    const selectedSources = sourcesContainer 
+        ? Array.from(sourcesContainer.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value)
+        : [];
+
+    const state = {
+        rows: rows,
+        sources: selectedSources
     };
 
-    const STOP_WORDS = new Set([
-        'de', 'la', 'el', 'en', 'y', 'a', 'los', 'del', 'las', 'un', 'una', 'para', 'sobre', 'desde',
-        'entre', 'como', 'este', 'estudio', 'análisis', 'desarrollo', 'investigación', 'problema',
-        'solución', 'impacto', 'lograr', 'que', 'aumentar', 'mejorar', 'facilitar', 'generar'
-    ]);
+    try {
+        localStorage.setItem('ecuacionBusquedaState', JSON.stringify(state));
+        console.log("Progreso de la ecuación de búsqueda guardado.");
+        // Marcar la actividad como completada al guardar
+        marcarCompletada('modal-ecuacion-busqueda');
+        // Opcional: mostrar una notificación al usuario
+        // alert("Ecuación de búsqueda guardada.");
+    } catch (error) {
+        console.error("Error al guardar el estado de la ecuación de búsqueda:", error);
+    }
+}
 
-    // ====================================================================
-    // 2. LÓGICA DE INICIALIZACIÓN Y EVENTOS
-    // ====================================================================
+// =======================================================================
+// 3. MANIPULACIÓN DINÁMICA DE FILAS (TÉRMINOS)
+// =======================================================================
 
-    document.addEventListener('modalOpened', function (e) {
-        if (e.detail.modalId === 'modal-ecuacion-busqueda') {
-            if (eventController) eventController.abort();
-            eventController = new AbortController();
+/**
+ * Agrega una nueva fila al formulario de la ecuación de búsqueda.
+ * @param {boolean} [animate=true] - Si la nueva fila debe aparecer con una animación.
+ * @returns {HTMLElement} El elemento de la fila recién creada.
+ */
+function agregarFilaEcuacion(animate = true) {
+    const container = document.getElementById('ecuacion-busqueda-container');
+    if (!container) {
+        console.error("El contenedor para la ecuación de búsqueda no se encuentra.");
+        return null;
+    }
 
-            configurarEventos(eventController.signal);
-            cargarProgreso();
-            if ($$('#keywords-container .keyword-row').length === 0) {
-                addKeywordRow();
+    const newRow = document.createElement('div');
+    newRow.className = 'ecuacion-row';
+    if (animate) {
+        newRow.classList.add('new-row-animation');
+    }
+
+    newRow.innerHTML = `
+        <div class="input-group">
+            <input type="text" class="form-control" placeholder="Ingrese término de búsqueda">
+            <select class="form-control">
+                <option value="AND">AND</option>
+                <option value="OR">OR</option>
+                <option value="NOT">NOT</option>
+            </select>
+        </div>
+        <button type="button" class="btn-icon" data-action="eliminarFilaEcuacion" title="Eliminar término">
+            <i class="fas fa-trash"></i>
+        </button>
+    `;
+
+    container.appendChild(newRow);
+
+    // Listener para el botón de eliminar de esta fila específica
+    const deleteButton = newRow.querySelector('[data-action="eliminarFilaEcuacion"]');
+    deleteButton.addEventListener('click', () => eliminarFilaEcuacion(deleteButton));
+
+    return newRow;
+}
+
+/**
+ * Elimina una fila del formulario de la ecuación de búsqueda, activado por el botón de eliminar.
+ * @param {HTMLElement} button - El botón de eliminar que fue presionado.
+ */
+function eliminarFilaEcuacion(button) {
+    const row = button.closest('.ecuacion-row');
+    if (row) {
+        row.classList.add('row-remove-animation');
+        // Esperar a que la animación de salida termine antes de eliminar el elemento
+        row.addEventListener('animationend', () => {
+            row.remove();
+        });
+    }
+}
+
+// =======================================================================
+// 4. LÓGICA DE CONSTRUCCIÓN Y EJECUCIÓN DE LA BÚSQUEDA
+// =======================================================================
+
+/**
+ * Construye la cadena de consulta final a partir de los términos y operadores del formulario.
+ * @returns {string} La consulta booleana formateada.
+ */
+function construirConsulta() {
+    const container = document.getElementById('ecuacion-busqueda-container');
+    if (!container) return '';
+
+    const rows = container.querySelectorAll('.ecuacion-row');
+    let queryParts = [];
+
+    rows.forEach((row, index) => {
+        const termInput = row.querySelector('input[type="text"]');
+        const operatorSelect = row.querySelector('select');
+        const term = termInput.value.trim();
+
+        if (term) {
+            // Si no es el primer término, añadir el operador del término ANTERIOR.
+            if (index > 0) {
+                const prevRow = rows[index - 1];
+                const prevOperator = prevRow.querySelector('select').value;
+                queryParts.push(prevOperator);
             }
-            buildEquation();
+            // Añadir el término actual (entre paréntesis si contiene espacios)
+            queryParts.push(term.includes(' ') ? `(${term})` : term);
         }
     });
 
-    function configurarEventos(signal) {
-        const modal = $('#modal-ecuacion-busqueda');
-        if (!modal) return;
+    return queryParts.join(' ');
+}
 
-        const addClickListener = (selector, handler) => {
-            const element = $(selector, modal);
-            element?.addEventListener('click', handler, { signal });
-        };
-
-        addClickListener('[data-action="autollenarEcuacion"]', autollenarEcuacionDesdeObjetivos);
-        addClickListener('[data-action="addKeyword"]', () => addKeywordRow());
-        addClickListener('[data-action="copyEquation"]', copyEquation);
-        addClickListener('[data-action="previewEquation"]', previewEquation);
-        addClickListener('[data-action="saveEquation"]', guardarProgreso);
-        addClickListener('[data-action="runEquation"]', ejecutarEcuacionEnBusquedaPrincipal);
-
-        const container = $('#keywords-container', modal);
-        container?.addEventListener('click', handleContainerClick, { signal });
-        container?.addEventListener('input', buildEquation, { signal });
-
-        $('#exclusions-container', modal)?.addEventListener('input', buildEquation, { signal });
+/**
+ * Orquesta la ejecución de la búsqueda: construye la consulta, la valida y la envía al backend.
+ * Actualiza la UI principal con los resultados.
+ */
+async function ejecutarBusquedaDesdeEcuacion() {
+    const finalQuery = construirConsulta();
+    const queryInput = document.getElementById('query');
+    
+    if (!finalQuery) {
+        alert("La ecuación de búsqueda está vacía. Por favor, añada al menos un término.");
+        return;
     }
 
-    function handleContainerClick(event) {
-        const button = event.target.closest('button[data-action]');
-        if (!button) return;
-
-        const action = button.dataset.action;
-        const row = button.closest('.keyword-row');
-
-        if (action === 'removeKeyword') removeRowEq(row);
-        if (action === 'suggestSynonyms') suggestSynonyms(row);
+    // Asignar la consulta construida al campo de búsqueda principal
+    if (queryInput) {
+        queryInput.value = finalQuery;
     }
 
-    // ====================================================================
-    // 3. MANEJO DINÁMICO DE FILAS DE KEYWORDS
-    // ====================================================================
+    // Obtener las fuentes seleccionadas dentro del modal
+    const sourcesContainer = document.querySelector('#modal-ecuacion-busqueda .fuentes-checkboxes');
+    const selectedSources = sourcesContainer 
+        ? Array.from(sourcesContainer.querySelectorAll('input[type="checkbox"]:checked'))
+        : [];
 
-    function addKeywordRow(termValue = '', synonyms = '') {
-        const container = $('#keywords-container');
-        if (!container) return;
-
-        const div = document.createElement('div');
-        div.className = 'keyword-row';
-
-        const keywordInput = document.createElement('input');
-        keywordInput.type = 'text';
-        keywordInput.className = 'keyword';
-        keywordInput.placeholder = 'Término principal';
-        keywordInput.value = termValue;
-
-        const synonymsInput = document.createElement('input');
-        synonymsInput.type = 'text';
-        synonymsInput.className = 'synonyms';
-        synonymsInput.placeholder = 'sinónimo 1, sinónimo 2...';
-        synonymsInput.value = synonyms;
-
-        const suggestButton = document.createElement('button');
-        suggestButton.type = 'button';
-        suggestButton.className = 'btn-suggest';
-        suggestButton.dataset.action = 'suggestSynonyms';
-        suggestButton.innerHTML = '<i class="fas fa-lightbulb"></i>';
-        suggestButton.title = 'Sugerir sinónimos';
-
-        const removeButton = document.createElement('button');
-        removeButton.type = 'button';
-        removeButton.className = 'btn-remove';
-        removeButton.dataset.action = 'removeKeyword';
-        removeButton.innerHTML = '&#10005;';
-
-        div.append(keywordInput, suggestButton, synonymsInput, removeButton);
-        container.appendChild(div);
+    if (selectedSources.length === 0) {
+        alert("Por favor, seleccione al menos una fuente de datos.");
+        return;
     }
 
-    function removeRowEq(row) {
-        if (row) {
-            row.remove();
-            buildEquation();
+    // Marcar los checkboxes correspondientes en la página principal
+    const mainSources = document.querySelectorAll('input[name="fuentes[]"]');
+    mainSources.forEach(cb => {
+        cb.checked = selectedSources.some(s => s.value === cb.value);
+    });
+
+    // Cerrar el modal y ejecutar la búsqueda principal
+    cerrarModal();
+    
+    // Pequeña demora para asegurar que el modal se cierre visualmente antes de la búsqueda
+    setTimeout(() => {
+        const buscarBtn = document.getElementById('buscarBtn');
+        if (buscarBtn) {
+            buscarBtn.click(); // Simula el clic en el botón de búsqueda principal
+        } else {
+            console.error("No se encontró el botón de búsqueda principal ('buscarBtn').");
         }
+    }, 200);
+    
+    // Guardar el estado antes de salir
+    guardarProgresoEcuacionBusqueda();
+}
+
+function continuarEcuacionBusqueda() {
+    // Cierra el modal actual y abre el de la ecuación de búsqueda.
+    cerrarModal();
+    abrirModal('modal-ecuacion-busqueda');
+}
+
+/**
+ * Autellena la ecuación de búsqueda con datos del Árbol de Objetivos.
+ */
+function autollenarEcuacionDesdeObjetivos() {
+    const arbolDataJSON = localStorage.getItem('arbolObjetivos');
+    if (!arbolDataJSON) {
+        alert("No se encontraron datos del Árbol de Objetivos. Por favor, guarde su progreso en esa sección primero.");
+        return;
     }
 
-    // ====================================================================
-    // 4. CONSTRUCCIÓN DE ECUACIÓN Y SUGERENCIAS
-    // ====================================================================
+    try {
+        const arbolData = JSON.parse(arbolDataJSON);
+        const terminos = [];
 
-    function buildEquation() {
-        const buildPart = (containerSelector) =>
-            $$(containerSelector)
-                .map(row => {
-                    const keyword = row.querySelector('.keyword').value.trim();
-                    const synonyms = row.querySelector('.synonyms').value.split(',').map(s => s.trim()).filter(Boolean);
-                    const allTerms = [keyword, ...synonyms]
-                        .filter(Boolean)
-                        .map(term => term.includes(' ') ? `"${term}"` : term); // Frase exacta si contiene espacios
-
-                    if (allTerms.length === 0) return null;
-                    return allTerms.length > 1 ? `(${allTerms.join(' OR ')})` : allTerms[0];
-                })
-                .filter(Boolean)
-                .join(' AND ');
-
-        const keywordsPart = buildPart('#keywords-container .keyword-row');
-        const exclusionsPart = buildPart('#exclusions-container .keyword-row');
-
-        let finalEquation = keywordsPart;
-        if (exclusionsPart) {
-            finalEquation += ` NOT (${exclusionsPart.replace(/ AND /g, ' OR ')})`;
+        if (arbolData.objetivo_central) {
+            terminos.push(arbolData.objetivo_central);
         }
 
-        $('#ecuacionLive').value = finalEquation.replace(/\s+/g, ' ').trim();
-    }
-
-    async function suggestSynonyms(row) {
-        const keywordInput = row.querySelector('.keyword');
-        const synonymsInput = row.querySelector('.synonyms');
-        const term = keywordInput.value.trim();
-
-        if (!term) {
-            return ui.notify('Escriba un término principal para buscar sinónimos.', 'warning');
+        if (arbolData['obj_esp[]'] && Array.isArray(arbolData['obj_esp[]'])) {
+            terminos.push(...arbolData['obj_esp[]']);
         }
 
-        ui.notify(`Buscando sinónimos para "${term}"...`);
-        try {
-            const response = await fetch(`https://api.datamuse.com/words?rel_syn=${term.replace(/ /g, '+')}`);
-            if (!response.ok) throw new Error('La API de sinónimos no respondió correctamente.');
-            
-            const data = await response.json();
-            const suggestions = data.slice(0, 5).map(item => item.word);
-
-            if (suggestions.length > 0) {
-                const existingSynonyms = synonymsInput.value.split(',').map(s => s.trim()).filter(Boolean);
-                const newSynonyms = [...new Set([...existingSynonyms, ...suggestions])]; // Unir y eliminar duplicados
-                synonymsInput.value = newSynonyms.join(', ');
-                buildEquation();
-                ui.notify('Sinónimos añadidos.', 'success');
-            } else {
-                ui.notify('No se encontraron sinónimos.', 'info');
-            }
-        } catch (error) {
-            console.error("Error al buscar sinónimos:", error);
-            ui.notify('No se pudo contactar al servicio de sinónimos.', 'error');
-        }
-    }
-
-    // ====================================================================
-    // 5. ACCIONES DEL MODAL
-    // ====================================================================
-
-    function autollenarEcuacionDesdeObjetivos() {
-        let objetivosData;
-        try {
-            const dataObjetivosJSON = localStorage.getItem('arbolObjetivos');
-            if (!dataObjetivosJSON) {
-                return ui.notify("Primero debe completar y guardar el Árbol de Objetivos.", 'warning');
-            }
-            objetivosData = JSON.parse(dataObjetivosJSON);
-        } catch (e) {
-            return ui.notify("No se pudo leer el Árbol de Objetivos guardado.", 'error');
+        if (terminos.length === 0) {
+            alert("El Árbol de Objetivos no contiene un objetivo central o específicos para importar.");
+            return;
         }
 
-        const container = $('#keywords-container');
-        container.replaceChildren(); // Limpiar de forma segura
-
-        const textos = [
-            objetivosData.objetivo_central,
-            ...(objetivosData['obj_esp[]'] || [])
-        ].filter(Boolean);
-
-        const extraerTerminosClave = (texto) => {
-            const palabras = texto.toLowerCase().match(/[a-z\u00C0-\u017F]+/g) || [];
-            return palabras.filter(p => p.length > 3 && !STOP_WORDS.has(p)).join(' ');
-        };
-
-        textos.map(extraerTerminosClave).filter(Boolean).forEach(term => addKeywordRow(term));
-        
-        if ($$('#keywords-container .keyword-row').length === 0) {
-            addKeywordRow(); // Añadir una fila vacía si no se extrajo nada
+        const container = document.getElementById('ecuacion-busqueda-container');
+        if (!container) {
+            console.error("El contenedor de la ecuación de búsqueda no se encontró.");
+            return;
         }
 
-        buildEquation();
-        ui.notify("Términos clave extraídos del Árbol de Objetivos.", 'success');
-    }
+        // Limpiar el contenedor
+        container.innerHTML = '';
 
-    function ejecutarEcuacionEnBusquedaPrincipal() {
-        const ecuacion = $('#ecuacionLive').value;
-        if (!ecuacion || ecuacion === "()") {
-            return ui.notify("Primero debe construir una ecuación.", 'warning');
-        }
-        $('#query').value = ecuacion;
-        $('#buscarBtn')?.click();
-        if (typeof cerrarModal === 'function') cerrarModal();
-    }
-
-    function copyEquation() {
-        const eqText = $('#ecuacionLive');
-        if (!eqText.value) return;
-        navigator.clipboard.writeText(eqText.value).then(() => {
-            ui.notify('Ecuación copiada al portapapeles', 'success');
-        });
-    }
-
-    async function previewEquation() {
-        const eq = $('#ecuacionLive').value;
-        if (!eq || eq === "()") {
-            return ui.notify('Genere una ecuación válida primero', 'warning');
-        }
-        const previewContainer = $('#apiPreview');
-        previewContainer.innerHTML = '<div class="spinner"></div><p>Consultando APIs...</p>';
-
-        const urls = {
-            Crossref: `https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(eq)}&rows=3`,
-            OpenAlex: `https://api.openalex.org/works?search=${encodeURIComponent(eq)}&per-page=3`,
-        };
-
-        const results = await Promise.allSettled(
-            Object.entries(urls).map(async ([name, url]) => {
-                const response = await fetch(url);
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                const data = await response.json();
-                const items = data.results || data.message?.items || [];
-                return { name, items };
-            })
-        );
-
-        let finalHtml = '';
-        results.forEach(result => {
-            if (result.status === 'fulfilled') {
-                const { name, items } = result.value;
-                finalHtml += `<h5>${name} (${items.length} resultados)</h5>`;
-                if (items.length > 0) {
-                    items.forEach(it => {
-                        const title = it.title || (Array.isArray(it.title) ? it.title[0] : 'Sin título');
-                        const link = it.doi ? `https://doi.org/${it.doi}` : it.id;
-                        const a = document.createElement('a');
-                        a.href = link;
-                        a.target = '_blank';
-                        a.rel = 'noopener noreferrer';
-                        a.textContent = title;
-                        finalHtml += a.outerHTML;
-                    });
-                } else {
-                    finalHtml += `<p>No se encontraron resultados.</p>`;
+        // Añadir los términos al formulario
+        terminos.forEach((termino, index) => {
+            if (termino.trim()) {
+                const newRow = agregarFilaEcuacion(true);
+                const inputs = newRow.querySelectorAll('input[type="text"], select');
+                inputs[0].value = termino.trim();
+                if (index < terminos.length - 1) {
+                    inputs[1].value = 'OR';
                 }
-            } else {
-                finalHtml += `<h5>Error</h5><p style="color:red">La consulta falló.</p>`;
             }
         });
-        previewContainer.innerHTML = finalHtml;
+
+        alert("La ecuación de búsqueda ha sido actualizada con los objetivos del árbol.");
+
+    } catch (error) {
+        console.error("Error al procesar los datos del Árbol de Objetivos:", error);
+        alert("Ocurrió un error al importar los datos del Árbol de Objetivos.");
+    }
+}
+
+// Exponer la función al scope global para que data-action funcione
+window.autollenarEcuacionDesdeObjetivos = autollenarEcuacionDesdeObjetivos;
+
+// --- IMPLEMENTACIÓN DE BOTONES DEL FOOTER ---
+
+/**
+ * Guarda el progreso del formulario de la ecuación de búsqueda.
+ */
+function guardarProgresoSuper() {
+    guardarProgresoEcuacionBusqueda();
+    alert("Progreso guardado con éxito.");
+}
+
+/**
+ * Genera un PDF del contenido del modal de la ecuación de búsqueda.
+ */
+async function imprimirEcuacionPDF() {
+    if (typeof window.jspdf === 'undefined' || typeof html2canvas === 'undefined') {
+        alert('No se pueden generar PDFs. Faltan las librerías jsPDF o html2canvas.');
+        return;
     }
 
-    // ====================================================================
-    // 6. GUARDADO Y CARGA
-    // ====================================================================
-
-    function guardarProgreso() {
-        const form = $('#form-ecuacion-busqueda');
-        if (!form) return;
-
-        const data = {
-            keywords: $$('#keywords-container .keyword-row').map(row => ({
-                term: row.querySelector('.keyword').value,
-                syns: row.querySelector('.synonyms').value,
-            })),
-            exclusions: $$('#exclusions-container .keyword-row').map(row => ({
-                term: row.querySelector('.keyword').value,
-                syns: row.querySelector('.synonyms').value,
-            }))
-        };
-
-        try {
-            localStorage.setItem('ecuacionBusqueda', JSON.stringify(data));
-            ui.notify('Progreso guardado con éxito.', 'success');
-        } catch (e) {
-            ui.notify('No se pudo guardar el progreso.', 'error');
-        }
+    const { jsPDF } = window.jspdf;
+    const modalBody = document.querySelector('#modal-ecuacion-busqueda .modal-body-super');
+    if (!modalBody) {
+        alert("Error: No se encontró el contenido del modal para exportar.");
+        return;
     }
 
-    function cargarProgreso() {
-        try {
-            const savedData = localStorage.getItem('ecuacionBusqueda');
-            if (!savedData) return;
+    const spinner = document.createElement('div');
+    spinner.className = 'arbol-notification info';
+    spinner.textContent = 'Generando PDF, por favor espere...';
+    document.body.appendChild(spinner);
 
-            const data = JSON.parse(savedData);
-
-            const keywordsContainer = $('#keywords-container');
-            keywordsContainer.replaceChildren();
-            if (data.keywords && data.keywords.length > 0) {
-                data.keywords.forEach(k => addKeywordRow(k.term, k.syns));
-            }
-
-            const exclusionsContainer = $('#exclusions-container');
-            exclusionsContainer.replaceChildren();
-            if (data.exclusions && data.exclusions.length > 0) {
-                data.exclusions.forEach(k => {
-                    const div = document.createElement('div');
-                    div.className = 'keyword-row';
-                    div.innerHTML = `<input type="text" class="keyword" value="${k.term}"><input type="text" class="synonyms" value="${k.syns}"><button type="button" data-action="removeKeyword">X</button>`;
-                    exclusionsContainer.appendChild(div);
-                });
-            }
-
-        } catch (e) {
-            console.error("Error al cargar progreso:", e);
-            ui.notify('No se pudo cargar un progreso guardado que parece estar corrupto.', 'error');
-        }
+    try {
+        const canvas = await html2canvas(modalBody, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' });
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF({ orientation: 'p', unit: 'px', format: 'a4' });
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const ratio = pdfWidth / canvas.width;
+        const scaledImgHeight = canvas.height * ratio;
+        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, scaledImgHeight);
+        pdf.save('ecuacion-de-busqueda.pdf');
+    } catch (error) {
+        console.error("Error al generar el PDF:", error);
+        alert("Ocurrió un error al generar el PDF.");
+    } finally {
+        spinner.remove();
     }
+}
 
-})();
+/**
+ * Guarda el progreso y navega al siguiente modal de tendencias y prospectiva.
+ */
+function tendenciasyprospectiva() {
+    guardarProgresoEcuacionBusqueda();
+    cerrarModal();
+    abrirModal('modal-tendencias');
+}
+
+// Exponer las nuevas funciones al scope global
+window.guardarProgresoSuper = guardarProgresoSuper;
+window.imprimirEcuacionPDF = imprimirEcuacionPDF;
+window.tendenciasyprospectiva = tendenciasyprospectiva;
